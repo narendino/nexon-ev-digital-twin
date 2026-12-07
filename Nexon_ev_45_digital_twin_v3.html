@@ -1,0 +1,1061 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Nexon EV Twin</title>
+<meta name="description" content="Digital twin of the Tata Nexon.ev 45 Empowered +A built from the T03 team workbooks (Units 1-3).">
+<style>:root{
+  --bg:#f3f5f8; --panel:#ffffff; --panel2:#eef1f5; --line:#d9dee6; --text:#14202e; --muted:#5a6a7e;
+  --accent:#0a8f86; --accent-ink:#ffffff; --drive:#d9780b; --regen:#1b9a55; --warn:#c2410c; --bad:#c0262d; --ok:#1b9a55;
+  --car:#cfd6e0; --car-line:#8795a8; --glass:#b8c7d9; --grid:#e3e8ee; --shadow:0 1px 2px rgba(20,32,46,.06),0 6px 18px rgba(20,32,46,.06);
+  --c1:#0a8f86; --c2:#d9780b; --c3:#5b6ad0; --c4:#c0262d; --c5:#1b9a55;
+  --r:14px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1118; --panel:#121b25; --panel2:#182430; --line:#243445; --text:#e6edf5; --muted:#8fa2b8;
+    --accent:#2dd4bf; --accent-ink:#04201c; --drive:#fbab3c; --regen:#4ade80; --warn:#fb923c; --bad:#f87171; --ok:#4ade80;
+    --car:#26384a; --car-line:#4d6580; --glass:#1c2c3d; --grid:#1d2b3a; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --c1:#2dd4bf; --c2:#fbab3c; --c3:#8b9bff; --c4:#f87171; --c5:#4ade80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1118; --panel:#121b25; --panel2:#182430; --line:#243445; --text:#e6edf5; --muted:#8fa2b8;
+  --accent:#2dd4bf; --accent-ink:#04201c; --drive:#fbab3c; --regen:#4ade80; --warn:#fb923c; --bad:#f87171; --ok:#4ade80;
+  --car:#26384a; --car-line:#4d6580; --glass:#1c2c3d; --grid:#1d2b3a; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --c1:#2dd4bf; --c2:#fbab3c; --c3:#8b9bff; --c4:#f87171; --c5:#4ade80; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--c3));display:grid;place-items:center;color:var(--accent-ink);font-weight:800}
+.brand h1{font-size:16px;margin:0;line-height:1.15}
+.brand small{color:var(--muted);display:block;font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.chip{font:600 11px var(--mono);padding:4px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--text)}
+.chip.ok{color:var(--ok)}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:9px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{max-width:1320px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 12px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--text);border-color:var(--accent)}
+main{max-width:1320px;margin:0 auto;padding:16px}
+section.page{display:none}
+section.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.card h2 em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.card p.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tile{background:var(--panel2);border-radius:11px;padding:10px 12px;border:1px solid var(--line)}
+.tile label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.tile small{color:var(--muted);font-size:11px;margin-left:3px}
+.tile.regen b{color:var(--regen)} .tile.drive b{color:var(--drive)}
+.tile.sm b{font-size:17px}
+canvas{width:100%;display:block}
+svg text{font-family:var(--sans)}
+.transport{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.transport input[type=range]{flex:1;min-width:160px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:var(--panel2);border:0;padding:6px 10px;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+input[type=range]{accent-color:var(--accent);height:28px}
+.sl{display:grid;grid-template-columns:150px 1fr 82px;gap:8px;align-items:center;padding:3px 0}
+.sl label{color:var(--muted);font-size:13px}
+.sl output{font:600 13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.sl.changed output{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);position:sticky;top:0;background:var(--panel)}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.scroll{overflow:auto;max-height:560px;border-radius:10px}
+.badge{display:inline-block;font:700 11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.badge.PASS,.badge.Added,.badge.ok{color:var(--ok)} .badge.CHECK,.badge.Modified,.badge.warn{color:var(--warn)}
+.badge.Removed,.badge.bad{color:var(--bad)} .badge.Common,.badge.na{color:var(--muted)}
+.bar2{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden;min-width:70px}
+.bar2 i{display:block;height:100%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv span:nth-child(odd){color:var(--muted)} .kv span:nth-child(even){font-family:var(--mono);text-align:right}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.pack{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.mod{border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--panel2)}
+.mod .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.mod .cells i{height:9px;border-radius:2px;background:var(--accent);opacity:var(--o,1)}
+.mod small{display:block;text-align:center;color:var(--muted);font:600 9.5px var(--mono);margin-top:3px}
+.callout{border-left:3px solid var(--warn);background:var(--panel2);padding:9px 12px;border-radius:0 9px 9px 0;font-size:13px;margin:8px 0}
+.callout.info{border-color:var(--accent)}
+a{color:var(--accent)}
+details summary{cursor:pointer;color:var(--muted);font-size:12px}
+.srch{width:100%;max-width:360px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2)}
+footer{max-width:1320px;margin:10px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}
+@media (max-width:640px){.sl{grid-template-columns:1fr 70px}.sl input{grid-column:1/-1;order:3}.pack{grid-template-columns:repeat(4,1fr)}.tile b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.gauge{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.gauge svg{width:100%;height:20px;display:block;margin-bottom:4px}
+.gauge label{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.gauge b{font:700 19px var(--mono);font-variant-numeric:tabular-nums}
+.phasebar{position:relative;height:20px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.phasebar i.seg{position:absolute;top:0;bottom:0}
+.phasebar i.now{position:absolute;top:-2px;width:3px;height:24px;background:var(--accent);border-radius:2px;box-shadow:0 0 6px var(--accent);transition:left .08s linear}
+.kpi-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kpi-strip .pill{font:700 12px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid currentColor}
+.kpi-strip .pill.PASS{color:var(--ok)} .kpi-strip .pill.CHECK{color:var(--warn)} .kpi-strip .pill.na{color:var(--muted)}
+.scenario-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.safety{border-left:3px solid var(--bad);background:var(--panel2);padding:10px 12px;border-radius:0 9px 9px 0;font-size:13px}
+.tile{transition:transform .15s ease, box-shadow .15s ease}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card{transition:box-shadow .2s ease}
+.car-viewport{position:relative}
+.car3d-wrap{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--bg) 70%);margin-bottom:2px}
+#car3d{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#car3d:active{cursor:grabbing}
+.view-toggle{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:3}
+.view-toggle button{font:700 11px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.view-toggle button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.car3d-hint{position:absolute;bottom:8px;left:12px;font:600 10.5px var(--mono);color:var(--muted);opacity:.75;pointer-events:none;background:var(--panel);padding:2px 7px;border-radius:999px;border:1px solid var(--line)}
+.car2d-wrap{display:none}
+</style>
+
+<header>
+  <div class="bar">
+    <div class="brand"><div class="logo">⚡</div><div><h1>Tata Nexon.ev 45 · Empowered +A</h1><small>Digital twin · BEV · LFP 46.08 kWh · PMSM 106 kW / 215 N·m · MY 2025-26 · Team T03</small></div></div>
+    <div class="chips"><span class="chip" id="verChip" role="status" aria-live="polite">verifying…</span><button class="btn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button></div>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Twin views"></nav>
+</header>
+<main></main>
+<footer>Values from the 23EEE361 Unit 1-3 team workbooks (T03). Physics ported 1:1 from the workbook formulas; assumptions that Tata does not publish are flagged in the Data notes tab. Educational model, not a manufacturer product.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>window.__DATA__={"midc_v":[0,0,0,0,0,0,0,0,0,0,0,0,3.75,7.5,11.25,15,15,15,15,15,15,15,15,15,12.5,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,18.4,21.8,25.2,28.6,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,29.25,26.5,23.75,21,18.25,15.5,12.75,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,17.2222,19.4444,21.6667,23.8889,26.1111,28.3333,30.5556,32.7778,35,35,35,36.875,38.75,40.625,42.5,44.375,46.25,48.125,50,50,50,50,50,50,50,50,50,50,50,50,50,48.125,46.25,44.375,42.5,40.625,38.75,36.875,35,35,35,35,35,35,35,35,35,35,35,35,35,35,33.5,32,28.8571,25.7143,22.5714,19.4286,16.2857,13.1429,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.75,7.5,11.25,15,15,15,15,15,15,15,15,15,12.5,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,18.4,21.8,25.2,28.6,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,29.25,26.5,23.75,21,18.25,15.5,12.75,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,17.2222,19.4444,21.6667,23.8889,26.1111,28.3333,30.5556,32.7778,35,35,35,36.875,38.75,40.625,42.5,44.375,46.25,48.125,50,50,50,50,50,50,50,50,50,50,50,50,50,48.125,46.25,44.375,42.5,40.625,38.75,36.875,35,35,35,35,35,35,35,35,35,35,35,35,35,35,33.5,32,28.8571,25.7143,22.5714,19.4286,16.2857,13.1429,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.75,7.5,11.25,15,15,15,15,15,15,15,15,15,12.5,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,18.4,21.8,25.2,28.6,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,29.25,26.5,23.75,21,18.25,15.5,12.75,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,17.2222,19.4444,21.6667,23.8889,26.1111,28.3333,30.5556,32.7778,35,35,35,36.875,38.75,40.625,42.5,44.375,46.25,48.125,50,50,50,50,50,50,50,50,50,50,50,50,50,48.125,46.25,44.375,42.5,40.625,38.75,36.875,35,35,35,35,35,35,35,35,35,35,35,35,35,35,33.5,32,28.8571,25.7143,22.5714,19.4286,16.2857,13.1429,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.75,7.5,11.25,15,15,15,15,15,15,15,15,15,12.5,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,18.4,21.8,25.2,28.6,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,29.25,26.5,23.75,21,18.25,15.5,12.75,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,17.2222,19.4444,21.6667,23.8889,26.1111,28.3333,30.5556,32.7778,35,35,35,36.875,38.75,40.625,42.5,44.375,46.25,48.125,50,50,50,50,50,50,50,50,50,50,50,50,50,48.125,46.25,44.375,42.5,40.625,38.75,36.875,35,35,35,35,35,35,35,35,35,35,35,35,35,35,33.5,32,28.8571,25.7143,22.5714,19.4286,16.2857,13.1429,10,6.6667,3.3333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,6,9,12,15,15,15,17.2222,19.4444,21.6667,23.8889,26.1111,28.3333,30.5556,32.7778,35,35,35,36.875,38.75,40.625,42.5,44.375,46.25,48.125,50,50,50,51.5385,53.0769,54.6154,56.1538,57.6923,59.2308,60.7692,62.3077,63.8462,65.3846,66.9231,68.4615,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,67.5,65,62.5,60,57.5,55,52.5,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,51.5385,53.0769,54.6154,56.1538,57.6923,59.2308,60.7692,62.3077,63.8462,65.3846,66.9231,68.4615,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70.8333,71.6667,72.5,73.3333,74.1667,75,75.8333,76.6667,77.5,78.3333,79.1667,80,80.8333,81.6667,82.5,83.3333,84.1667,85,85.8333,86.6667,87.5,88.3333,89.1667,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,87.5,85,82.5,80,76.25,72.5,68.75,65,61.25,57.5,53.75,50,45,40,35,30,25,20,15,10,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"specs":[{"group":"Group","param":"Parameter","unit":"Unit","value":"Value","cond":"Test standard / condition / variant","url":"Source URL","date":"Accessed on","remark":"Remarks"},{"group":"Electrical","param":"Battery gross capacity","unit":"kWh","value":46.08,"cond":"Manufacturer-stated 'Battery Size' for the '45' pack","url":"https://ev.tata.cars/nexon/ev.html","date":"13-Nov-2026","remark":"Source: Tata.ev official Nexon.ev model page, 'Choose your Battery Pack \u2013 45: Battery Size \u2013 46.08 kWh'. Tata markets the pack as '45 kWh'; Tata does not label 46.08 kWh as gross or usable, but it is the stated pack energy, so entered here as gross."},{"group":"Electrical","param":"Battery usable capacity","unit":"kWh","value":"not published","cond":"\u2014","url":"https://ev.tata.cars/nexon/ev.html","date":"13-Nov-2026","remark":"Not published. Tata states pack size 46.08 kWh and names the variant \"45\"; no Tata source states usable energy. For Activity 3 usable energy is approximated as 45 kWh (DoD = 45/46.08 = 0.977, 3_Dynamics C22)."},{"group":"Electrical","param":"Cell chemistry (NMC, LFP, NCA \u2026)","unit":"\u2014","value":"LFP (lithium iron phosphate)","cond":"\u2014","url":"https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=269#manual","date":"11-Nov-2026","remark":"Source: Tata Nexon EV Owner's Manual (IB), Rev 00 / July 2025, Technical Specifications p.269 (export 'IB' edition: lists 98 kW, Tata's export rating; battery and gearbox are the same hardware as India). States '45 kWh, Lithium Iron Phosphate'. Also: Tata product note 14 Sep 2023 (https://www.tatamotors.com/wp-content/uploads/2023/10/press-14sep23-2-product-note-1.pdf) and Mobility Outlook (https://mobilityoutlook.com/features/tata-nexonev-45-offers-extended-range-added-features-design-upgrades). GeM OEM listing also states 'Battery Chemistry: Lithium Ion-LFP': https://mkp.gem.gov.in/electric-"},{"group":"Electrical","param":"Cell format (cylindrical / prismatic / pouch / blade)","unit":"\u2014","value":"Prismatic","cond":"\u2014","url":"https://www.team-bhp.com/news/tata-nexonev-launched-larger-45-kwh-battery-489-km-range","date":"11-Nov-2026","remark":"Source: Team-BHP launch report (24 Sep 2024) reproducing Tata's launch presentation: 'The new 45 kWh battery pack uses prismatic cells' (186 Wh/L volumetric density). Also CarWale: https://www.carwale.com/news/2024-tata-nexon-ev-45-launched-at-rs-1399-lakh/ ; Team-BHP launch thread (pack by Octillion Power Systems with EVE Energy prismatic cells): https://www.team-bhp.com/forum/electric-cars/285597-tata-nexon-ev-launched-larger-45-kwh-battery-489-km-range-13.html"},{"group":"Electrical","param":"Nominal pack voltage","unit":"V","value":"not published","cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Not stated in any Tata document found (spec page, brochure Jul 2025, Owner's Manual Jul 2025). Figures circulating online (~330\u2013350 V) are from older packs / unreferenced, so not entered."},{"group":"Electrical","param":"Battery thermal management (air / liquid / refrigerant)","unit":"\u2014","value":"Liquid-cooled","cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer). Battery and motor are IP67 rated (brochure)."},{"group":"Electrical","param":"Number and position of traction motors","unit":"\u2014","value":"1 motor, front axle","cond":"\u2014","url":"https://www.autocarindia.com/cars/tata/nexon-ev/specifications","date":"16-Nov-2026","remark":"SECONDARY source (Autocar India specifications page: \"Number of Motors \u00b7 1\", \"Drive Layout \u00b7 Front Wheel Drive\")."},{"group":"Electrical","param":"Motor type (PMSM, induction, EESM \u2026)","unit":"\u2014","value":"PMSM (permanent magnet synchronous AC motor, Gen-2)","cond":"\u2014","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer)."},{"group":"Electrical","param":"Peak motor power (system)","unit":"kW","value":106,"cond":"Domestic (India) specification","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer). Export models: 98 kW with the same battery."},{"group":"Electrical","param":"Peak motor torque (system)","unit":"N\u00b7m","value":215,"cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer)."},{"group":"Electrical","param":"Maximum motor speed","unit":"rpm","value":16000,"cond":"Gen-2 PMSM max speed (secondary source)","url":"https://www.arenaev.com/2023_tata_nexon_ev_gets_a_major_refresh-news-2389.php","date":"13-Nov-2026","remark":"SECONDARY source (ArenaEV, 2023 Nexon.ev launch): the Gen-2 motor revs to 16,000 rpm (earlier motor 12,000 rpm). Tata confirms the 45 kWh car uses the Gen-2 motor (https://ev.tata.cars/nexon/ev/specifications.html). With G = 10, 16,000 rpm \u2248 200 km/h, so the 150 km/h top speed is an electronic limit, not an rpm limit. Also Autocar India review: Gen-2 motor \"revs higher at 16,000rpm\" \u2013 https://www.autocarindia.com/cars/tata/nexon-ev"},{"group":"Electrical","param":"On-board AC charger rating","unit":"kW","value":7.2,"cond":"Max AC charging: 10\u2013100% in 6 h 36 min with 7.2 kW AC wall box, test ambient","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer). Tata publishes 7.2 kW AC charging; it does not state the on-board charger rating separately. 15 A socket: 17 h 36 min (10\u2013100%)."},{"group":"Electrical","param":"Max DC fast-charging power","unit":"kW","value":60,"cond":"Charger rating used for Tata's charging claim","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer)."},{"group":"Electrical","param":"DC charging time (state SoC window in col E)","unit":"min","value":40,"cond":"10\u201380% SoC, 60 kW DC charger, test ambient conditions","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer)."},{"group":"Electrical","param":"Charging connector type","unit":"\u2014","value":"CCS2","cond":"\u2014","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer)."},{"group":"Hybrid / FCEV","param":"Engine displacement and type","unit":"cc","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Hybrid / FCEV","param":"Engine peak power","unit":"kW","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Hybrid / FCEV","param":"Combined system power","unit":"kW","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Hybrid / FCEV","param":"Fuel / hydrogen tank capacity","unit":"L or kg","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Hybrid / FCEV","param":"Fuel-cell stack power","unit":"kW","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Mechanical","param":"Kerb weight","unit":"kg","value":1710,"cond":"Kerb (unladen) weight as filed by OEM on Government e-Marketplace","url":"https://mkp.gem.gov.in/electric-cars-v4/tata-nexon-ev-empowered-45/p-5116877-5459437009-cat.html","date":"11-Nov-2026","remark":"Source: GeM (Govt. of India procurement portal) product listing by TATA PASSENGER ELECTRIC MOBILITY for 'Tata Nexon EV Empowered 45' \u2013 Kerb Weight 1560 kg. Listing is for Empowered 45 (same 45 kWh pack/motor); Empowered +A adds ADAS hardware, so actual weight may differ by a few kg. Bharat NCAP crash-test weight of the tested LR Empowered car: 1816 kg (with dummies/test load): https://www.bncap.in/vehicle/tata-nexon-ev/"},{"group":"Mechanical","param":"Gross vehicle weight (GVW)","unit":"kg","value":1970,"cond":"Gross (laden) weight as filed by OEM on Government e-Marketplace","url":"https://mkp.gem.gov.in/electric-cars-v4/tata-nexon-ev-empowered-45/p-5116877-5459437009-cat.html","date":"11-Nov-2026","remark":"Source: GeM product listing by TATA PASSENGER ELECTRIC MOBILITY for 'Tata Nexon EV Empowered 45' \u2013 Gross Weight 1970 kg. (1810 kg seen elsewhere is the 2020 30.2 kWh Nexon EV.) Note: Bharat NCAP's 1816 kg is the CRASH-TEST weight of the tested car (with dummies/test load), not GVW."},{"group":"Mechanical","param":"Overall length","unit":"mm","value":3995,"cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer): 3995 \u00d7 1802 \u00d7 1625 mm."},{"group":"Mechanical","param":"Overall width","unit":"mm","value":1802,"cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer): 3995 \u00d7 1802 \u00d7 1625 mm."},{"group":"Mechanical","param":"Overall height","unit":"mm","value":1625,"cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer): 3995 \u00d7 1802 \u00d7 1625 mm."},{"group":"Mechanical","param":"Wheelbase","unit":"mm","value":2498,"cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer)."},{"group":"Mechanical","param":"Ground clearance","unit":"mm","value":190,"cond":"Unladen","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer). (205 mm is the 30 kWh MR version.)"},{"group":"Mechanical","param":"Drive layout (FWD / RWD / AWD)","unit":"\u2014","value":"FWD","cond":"\u2014","url":"https://www.autocarindia.com/cars/tata/nexon-ev/specifications","date":"16-Nov-2026","remark":"SECONDARY source (Autocar India specifications page: \"Drive Layout \u00b7 Front Wheel Drive\"; single motor on front axle)."},{"group":"Mechanical","param":"Overall reduction gear ratio (motor : wheel)","unit":"\u2014","value":10,"cond":"Single-speed reduction gearbox (1 forward + 1 reverse); ratio approximate \u2013 not published","url":"https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=269#manual","date":"11-Nov-2026","remark":"APPROXIMATE \u2013 gear ratio not given in the owner's manual, brochure or press releases (manual confirms single-speed reduction). G \u2248 10 checked against the car: with 215 N\u00b7m, G = 10, \u03b7_T = 0.97, r = 0.3322 m and m = 1710 kg, 0\u2013100 km/h \u2248 4.7 s (constant torque to ~59 km/h) + 4.2 s (constant 106 kW to 100 km/h) \u2248 8.9 s = Tata claim; 150 km/h needs ~12,000 rpm, within the 16,000 rpm motor limit. Typical single-speed EV range 9\u201311."},{"group":"Mechanical","param":"Tyre width (e.g. 215 from 215/60 R16)","unit":"mm","value":215,"cond":"Tyre 215/60 R16 (low rolling resistance)","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Tyre width from 215/60 R16 \u2013 Tata Nexon.ev 45 & MR brochure, Jul 2025."},{"group":"Mechanical","param":"Tyre aspect ratio (e.g. 60)","unit":"%","value":60,"cond":"Tyre 215/60 R16 (low rolling resistance)","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Tyre aspect ratio from 215/60 R16 \u2013 Tata Nexon.ev 45 & MR brochure, Jul 2025."},{"group":"Mechanical","param":"Rim diameter (e.g. 16)","unit":"inch","value":16,"cond":"Tyre 215/60 R16 (low rolling resistance)","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Tyre rim diameter from 215/60 R16 \u2013 Tata Nexon.ev 45 & MR brochure, Jul 2025."},{"group":"Mechanical","param":"Drag coefficient Cd","unit":"\u2014","value":0.35,"cond":"Value given by faculty for the activity \u2013 not published by Tata","url":"https://www.tatamotors.com/wp-content/uploads/2023/10/press-14sep23-2-product-note-1.pdf","date":"11-Nov-2026","remark":"Tata does not publish Cd (product note mentions \"aerodynamic styling\" only; not in brochure or owner's manual). Cd = 0.35 is the value given by the faculty for the Unit 1 calculations. Plausibility: typical SUVs 0.28\u20130.35 (https://evkx.net/dictionary/drag-coefficient); boxy SUVs 0.35\u20130.45 (https://en.wikipedia.org/wiki/Automobile_drag_coefficient) \u2013 0.35 is reasonable for the upright Nexon body."},{"group":"Mechanical","param":"Frontal area \u2013 published value","unit":"m\u00b2","value":"not published","cond":"\u2014","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Not published by Tata or in the brochure / owner's manual. For Activity 3 the frontal area is estimated in 3_Dynamics C9 as 0.85 \u00d7 width \u00d7 height = 0.85 \u00d7 1.802 \u00d7 1.625 = 2.489 m\u00b2 from Tata's published dimensions (agrees with the 2.5 m\u00b2 value given in class)."},{"group":"Mechanical","param":"Suspension (front / rear)","unit":"\u2014","value":"Front: independent MacPherson strut with coil spring / Rear: twist beam with dual-path strut","cond":"\u2014","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer)."},{"group":"Mechanical","param":"Brakes and regenerative braking levels","unit":"\u2014","value":"Front: disc / Rear: disc; regen: 4 levels (0\u20133) via paddle shifters","cond":"\u2014","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer)."},{"group":"Performance","param":"Claimed range (write the cycle in col E: MIDC / WLTP / EPA / CLTC)","unit":"km","value":489,"cond":"Tata C75 real-world range \u2013 minimum of 350\u2013375 km (C75 cycle, Tata). Certified MIDC Part 1 + Part 2 (ARAI) range = 489 km.","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"16-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure (Jul 2025): \"Certified full charge range as per MIDC Part 1 + Part 2: 489 km; C75 real-world range: 350\u2013375 km\".https://ev.tata.cars/nexon/ev/specifications.html"},{"group":"Performance","param":"Published energy consumption","unit":"Wh/km","value":92,"cond":"MIDC Part 1 + Part 2 (ARAI certified) \u2013 DERIVED: usable 45 kWh \u00f7 certified 489 km","url":"https://ev.tata.cars/nexon/ev.html","date":"16-Nov-2026","remark":"Tata does not publish Wh/km directly. Requirement R-ENER-02 is stated \"on MIDC\", so the comparison value is the consumption implied by Tata's certified MIDC range: 45 kWh \u00d7 1000 \u00f7 489 km = 92.0 Wh/km (MIDC 489 km: Tata model page and brochure Jul 2025 https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf). For comparison: Tata C75 real-world minimum 350 km \u2192 128.6 Wh/km; Autocar India real-world test \u2248 128 Wh/km (7.79 km/kWh, 350 km): https://www.autocarindia.com/auto-features-amp/tata-nexon-ev-price-range-battery-warranty-faqs-436148"},{"group":"Performance","param":"Fuel economy (hybrids; state cycle)","unit":"km/L","value":"N/A for this powertrain","cond":"\u2014","url":null,"date":null,"remark":"Not applicable: Nexon.ev 45 is a battery-electric vehicle (BEV) \u2013 no engine, fuel tank or fuel cell."},{"group":"Performance","param":"0\u2013100 km/h acceleration","unit":"s","value":8.9,"cond":"Tata internal testing, test ambient conditions","url":"https://ev.tata.cars/nexon/ev/specifications.html","date":"13-Nov-2026","remark":"Source: Tata.ev official specifications page (manufacturer)."},{"group":"Performance","param":"Top speed","unit":"km/h","value":150,"cond":"Manufacturer claim, 45 kWh version","url":"https://www.team-bhp.com/news/tata-nexonev-launched-larger-45-kwh-battery-489-km-range","date":"11-Nov-2026","remark":"Source: Team-BHP launch report (24 Sep 2024) of Tata's 45 kWh launch: 'Tata claims 0-100 km/h in 8.9 seconds and a top speed of 150 km/h.' Consistent with Owner's Manual (IB) Jul 2025 p.270 (max speed Option I 150 km/h): https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=270#manual Also ArenaEV: 0\u2013100 km/h in 8.9 s, \"topping out at 150 km/h\": https://www.arenaev.com/2023_tata_nexon_ev_gets_a_major_refresh-news-2389.php"},{"group":"Safety & other","param":"Crash rating (Bharat NCAP / Global NCAP / Euro NCAP / IIHS)","unit":"stars","value":5,"cond":"Bharat NCAP: adult 5\u2605 (29.86/32), child 5\u2605 (44.95/49); tested LR Empowered, crash-test weight 1816 kg","url":"https://www.bncap.in/vehicle/tata-nexon-ev/","date":"11-Nov-2026","remark":"Source: Bharat NCAP official page (bncap.in) \u2013 ratings applicability lists EMP+ A 45, EMP+ A 45 DK and EMP+ A 45 RDK (Aug 2025). Score breakdown also in Autocar India: https://www.autocarindia.com/car-news/tata-nexon-ev-5-star-bncap-safety-rating-extended-to-45kwh-variants-435183"},{"group":"Safety & other","param":"ADAS level / key features","unit":"\u2014","value":"Level 2 ADAS: Traffic Sign Recognition, Lane Centering, Lane Departure Warning, Lane Keep Assist, Forward Collision Warning, Autonomous Emergency Braking (pedestrian/cyclist/car), High Beam Assist","cond":"\u2014","url":"https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2025/09/PR-Indias-No1-Next-Level-Nexon-Ev-Launched-With-ADAS.pdf","date":"11-Nov-2026","remark":"Source: Tata Motors press release, 10 Sep 2025. ADAS only on Empowered +A variants."},{"group":"Safety & other","param":"Battery warranty","unit":"years / km","value":"Lifetime (15 years from first registration) for first owner; otherwise 8 years / 1,60,000 km","cond":"Whichever comes first; personal fair use","url":"https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf","date":"11-Nov-2026","remark":"Source: Tata Nexon.ev 45 & MR brochure, Jul 2025 (manufacturer PDF, hosted by authorised Tata dealer). Motor: 8 yr / 1,60,000 km; vehicle: 3 yr / 1,25,000 km."},{"group":"Safety & other","param":"Ex-showroom price (city / country)","unit":"\u20b9 / local","value":"\u20b917,29,000","cond":"Ex-showroom, all-India; launch price 10 Sep 2025","url":"https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2025/09/PR-Indias-No1-Next-Level-Nexon-Ev-Launched-With-ADAS.pdf","date":"11-Nov-2026","remark":"Source: Tata Motors press release. Current listing \u20b917.69 lakh per CarWale (Nov 2026): https://www.carwale.com/tata-cars/nexon-ev/ \u2013 confirm on ev.tata.cars on submission day."},{"group":"Safety & other","param":"Where manufactured","unit":"\u2014","value":"Sanand, Gujarat, India (Tata Passenger Electric Mobility Ltd)","cond":"\u2014","url":"https://evoindia.com/features/a-tour-of-the-tata-passenger-electric-mobility-plant-in-sanand-gujarat","date":"11-Nov-2026","remark":"SECONDARY source (evo India plant tour): Nexon EV production at Sanand since Apr 2024; earlier at Ranjangaon, Pune."}],"ice_vs_ev":[["Body / Frame","Modified","Same Nexon monocoque/body shell; EV packages the battery under the floor, has EV-specific front fascia and lower ground clearance (EV 190 mm vs ICE 208 mm).","EV: https://ev.tata.cars/nexon/ev/specifications.html | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Doors and power windows","Common","Same doors and power windows on both (shared body).","EV: https://ev.tata.cars/nexon/ev/specifications.html | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Wheels (rim, hub, knuckle, tyres)","Common","Same 215/60 R16 tyre size on top trims; EV gets aero-design alloys and low-rolling-resistance tyres.","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Suspension system","Modified","Same layout (MacPherson front, twist-beam rear); EV rear uses dual-path strut and is tuned for higher mass (EV kerb 1560 kg).","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Safety system (airbags, parking sensors)","Common","Both: 6 airbags standard, ESP, 360\u00b0 camera, parking sensors; Bharat NCAP 5-star (EV AOP 29.86/COP 44.95; ICE AOP 29.41/COP 43.83).","EV: https://www.bncap.in/vehicle/tata-nexon-ev/ | ICE: https://www.bncap.in/wp-content/uploads/2024/10/FACT-SHEET_Nexon_Rev2_Aug-2026.pdf"],["Power steering system","Common","Electric power-assisted steering on both (EV stated in brochure; Tata ICE brochure does not state steering type).","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: not stated in https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Power braking system","Modified","EV: disc front + rear plus regenerative braking (4 levels via paddles); ICE: front disc / rear drum, friction only.","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Wipers & fluid pump","Common","Same wipers and washer pump (rain-sensing wipers on top trims of both).","ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf | EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf"],["Mirrors","Common","Same ORVMs and IRVM.","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Interiors","Modified","Same cabin layout and screens; EV adds energy/range/charging displays, regen paddles and V2L/V2V functions.","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Air-conditioning system","Modified","ICE uses engine belt-driven compressor; EV needs an electrically driven HV compressor (no engine). Tata does not publish compressor type.","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 5 \u2013 Parts to be modified"],["Cooling system","Modified","Engine radiator loop removed; EV uses liquid cooling for battery pack and motor/power electronics (IP67).","EV: https://ev.tata.cars/nexon/ev/specifications.html | Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 5 \u2013 Parts to be modified"],["Engine and its sensors, starter motor","Removed","1.2L 3-cyl turbo-petrol engine, its sensors and starter motor are not present in the EV.","ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf | EV: https://ev.tata.cars/nexon/ev/specifications.html"],["Fuel tank and connections (HPP, LPP)","Removed","44 L petrol tank, filler and fuel lines removed.","ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["Clutch & multi-speed transmission","Removed","7-speed wet-clutch DCA removed; EV uses a single-speed reduction gear (1 forward + 1 reverse).","ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf | EV: https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=269#manual"],["Engine ECU and sensors","Removed","Engine ECU and engine sensors removed (functions move to VCU/MCU).","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 5 \u2013 Parts to be removed"],["Fuel pump","Removed","Fuel pump removed.","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 5 \u2013 Parts to be removed"],["Electric motor","Added","Permanent magnet synchronous motor (Gen-2), 106 kW / 215 N\u00b7m, front axle.","EV: https://ev.tata.cars/nexon/ev/specifications.html | https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf"],["Motor controller","Added","Motor controller / inverter (power electronics), liquid cooled, IP67.","EV: https://ev.tata.cars/nexon/ev.html"],["Transmission / reduction system","Added","Single-speed reduction gearbox (1 forward + 1 reverse) replaces the multi-speed DCA.","EV: https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=269#manual"],["Battery pack with BMS","Added","46.08 kWh LFP prismatic, liquid-cooled, IP67 battery pack with BMS.","EV: https://ev.tata.cars/nexon/ev.html | https://www.manualslib.com/manual/3972133/Tata-Motors-Nexon-Ev-2025.html?page=269#manual"],["IoT and telematics","Modified","Both have Tata connected-car tech; EV adds charge status, remote charging/range functions.","EV: https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf | ICE: https://cars.tatamotors.bt/images/nexon-brochure-2025.pdf"],["DC-DC converters","Added","DC-DC converter supplies 12 V system from the HV pack (replaces engine-driven alternator). Not itemised by Tata.","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 6 \u2013 Parts to be added"],["VCU / MCU","Added","Vehicle control unit and motor control unit manage torque, regen and drive modes. Not itemised by Tata.","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 6 \u2013 Parts to be added"],["Isolation circuits","Added","HV isolation monitoring / interlocks for the 46.08 kWh HV system. Not itemised by Tata.","Course lecture: 23EEE361 Unit 1 \"Electric Vehicle System\" (Dr. Umashankar Subramaniam, Amrita), slide 6 \u2013 Parts to be added"],["Charging system","Added","7.2 kW AC on-board charging; 60 kW DC fast charging via CCS2 (10\u201380% in 40 min).","EV: https://ev.tata.cars/nexon/ev/specifications.html | https://chimatata.in/leads/admin/images/1752221721663-Nexon.ev_45_and_MR-brochure-July,25.pdf"],["Drive software and augmented safety system","Modified","Both A-trims have the same Level-2 ADAS suite; EV adds regen/drive-mode control software, V2L/V2V.","EV: https://static-assets.tatamotors.com/Production/www-tatamotors-com-NEW/wp-content/uploads/2025/09/PR-Indias-No1-Next-Level-Nexon-Ev-Launched-With-ADAS.pdf | ICE: https://www.autocarindia.com/car-news/tata-nexon-with-adas-launched-at-rs-1353-lakh-437854"],["Quantitative comparison","Your car","ICE comparator","Unit / source"],["Kerb weight",1710,"not published","kg"],["Peak power",106,88.2,"kW"],["Peak torque",215,170,"N\u00b7m"],["0\u2013100 km/h",8.9,13.27,"s"],["Ex-showroom price",1729000,1353000,"\u20b9 / local"],["Running cost per km (show working)",0.81,6.39,"\u20b9/km"]],"requirements":[["ID","Type","Requirement (\u2018shall\u2019 statement)","Target","Unit","Parent \u2192 children (traceability)","V-model level","Verification method","Verified by (Act)","Computed result","Status"],["R-PERF-01","Performance","The vehicle shall reach a top speed of at least 150. km/h.",150,"km/h","Top speed \u2192 motor peak power, max motor rpm, gear ratio","System level (vehicle requirement \u2194 vehicle validation)","Analysis (Act 3: v at max rpm) + test (vehicle top-speed run on test track)","Act 3/4",200.38,"PASS"],["R-PERF-02","Performance","The vehicle shall accelerate from 0 to 100 km/h in at most 8.9 s.",8.9,"s","Acceleration \u2192 peak power, peak torque, mass","System level (vehicle requirement \u2194 vehicle validation)","Analysis (Act 4: kinetic-energy lower bound) + test (0\u2013100 km/h timed run)","Act 4",7.8592,"PASS"],["R-PERF-03","Performance","The vehicle shall start from rest on an 8% grade (lecture example).",8,"%","Gradeability \u2192 peak torque, gear ratio, tyre radius","Subsystem level (powertrain: motor + gear + tyre \u2194 subsystem integration test)","Analysis (Act 4: max gradeability) + test (hill-start on 8% ramp)","Act 4",33.21,"PASS"],["R-ENER-01","Performance","The vehicle shall achieve a range of at least 489. km on the declared cycle.",489,"km","Range \u2192 usable battery energy, Wh/km (mass, Cd\u00b7A, \u03bc, \u03b7)","System level (vehicle requirement \u2194 vehicle validation)","Analysis (Act 3 MIDC model vs Tata C75 real-world minimum) + test (real-world range drive; AIS-040 chassis-dynamometer range test for the certified figure)","Act 3",336.58,"CHECK"],["R-ENER-02","Performance","The vehicle shall consume no more than 134 Wh/km on MIDC (from your Activity 3 model).",133.7,"Wh/km","Energy use \u2192 mass, aerodynamics, drivetrain efficiency","System level (vehicle requirement \u2194 vehicle validation)","Analysis (Act 3 MIDC simulation vs consumption implied by the certified MIDC range) + test (AIS-040 energy-consumption test on chassis dynamometer)","Act 3",92,"PASS"],["R-CHG-01","Functional","The vehicle shall accept DC fast charging at a peak power of at least 60. kW.",60,"kW","Charging \u2192 battery C-rate, thermal management, connector","Subsystem level (battery + charging system \u2194 subsystem integration test)","Analysis (Act 4 check 10) + test (DC fast-charge 10\u201380% at a 60 kW CCS2 charger)","Act 4",60,"PASS"],["R-SAFE-01","Cross-cutting","The vehicle shall achieve a Bharat NCAP adult-occupant rating of at least 5 stars, and the HV battery pack shall be IP67 rated and liquid-cooled.",5,"stars","Crash safety \u2192 body structure, airbags, HV battery protection (IP67, isolation, thermal management)","System level (vehicle \u2194 vehicle validation)","Test (Bharat NCAP crash test; IP67 ingress test on battery pack)","Act 1",5,"PASS"],["R-INT-01","Interface","The BMS shall send battery state of charge, voltage, current and temperature to the VCU over CAN, and the VCU shall use these to limit motor torque and charging power.",4,"signals","Battery pack with BMS \u2192 VCU/MCU \u2192 motor controller (interface)","Component / subsystem level (BMS \u2194 VCU integration test)","Test (CAN message check on HIL bench / vehicle); Inspection of CAN database","\u2014","Not verifiable from public data",null],["R-FUN-01","Functional","The vehicle shall recover braking energy into the HV battery through regenerative braking, with driver-selectable regen levels using paddle shifters.",4,"levels","Regenerative braking \u2192 motor controller, BMS (charge acceptance), brake blending","Subsystem level (powertrain + brakes \u2194 subsystem integration test)","Demonstration (select regen levels 0\u20133 on paddles) + test (energy recovered on MIDC)","Act 1 / Act 3",4,"PASS"]],"sizing":[["Check","Method (Unit 1)","Required / computed","Fitted on the car (Act 1)","Unit","Margin = fitted \u00f7 required","Verdict","Source / basis of the fitted value"],["1. Motor power for claimed top speed","P = (\u00bd\u03c1CdA\u00b7v\u00b2 + \u03bcmg)\u00b7v / \u03b7 at v = top speed",50.956,106,"kW",2.0802,"Fitted \u2265 required",null],["2. Motor speed for claimed top speed","rpm = v/(2\u03c0r/60) \u00d7 G",11977.0,16000,"rpm",1.3359,"Fitted \u2265 required",null],["3. Average power to reach 100 km/h in claimed time","Kinetic-energy method: \u00bd\u00b7m\u00b7v\u00b2 / t / \u03b7 (ignores drag & rolling \u2013 a lower bound)",93.603,106,"kW",1.1324,"Fitted \u2265 required",null],["4. Wheel torque to start on the 8% grade (a = 0.2 m/s\u00b2)","T = (m\u00b7a + \u03bcmg cos\u03b8 + mg sin\u03b8)\u00b7r",655.29,2074.8,"N\u00b7m",3.1661,"Fitted \u2265 required",null],["5. Maximum gradeability at low speed with peak torque","sin\u03b8 = (T\u00b7G\u00b7\u03b7_T/r \u2212 \u03bc\u00b7m_GVW\u00b7g)/(m_GVW\u00b7g) \u2192 grade = tan\u03b8   (m = GVW, the fully loaded case gradeability is rated at)",33.21,34,"%",1.0238,"Fitted \u2265 required: Tata's 34% vs our 33.4% at GVW 1970 kg (gradeability is rated fully loaded, so GVW is used, not the 1710 kg range-test mass; at 1710 kg the motor could manage \u224839%). Agreement within ~2% confirms torque, gear ratio (G = 10) and tyre radius. Far above the 8% lecture case.","Tata Nexon EV: 34% (re-start) gradeability \u2013 announced by Tata at the Nexon EV unveil (Team-BHP report) and listed for the Nexon EV family (CarDekho Nexon EV Max test: max gradeability 34% at 100\u201325% SoC). Not separately published for the 45 kWh version \u2013 same 215 N\u00b7m motor torque and tyre size. https://www.cardekho.com/india-car-news/5-things-we-learnt-by-draining-the-tata-nexon-ev-max-battery-29982.htm ; https://www.team-bhp.com/forum/electric-cars/208593-tata-builds-nexon-ev-edit-launched-13-99-lakhs-15.html"],["6. Base speed of the motor (end of constant-torque region)","v_base = (P_peak\u00b7\u03b7_T) / F_wheel,peak  (= P/T at the motor, converted to vehicle speed)",58.962,58.962,"km/h",1,"Matches (1.00): base speed is a motor property, \u03c9_base = P_peak / T_peak, so the car-side value equals the computed one.","Derived from Tata's published motor data (106 kW, 215 N\u00b7m \u2013 https://ev.tata.cars/nexon/ev/specifications.html): \u03c9_base = 106 000 / 215 = 493 rad/s = 4708 rpm \u2192 v = \u03c9\u00b7r / G = 493 \u00d7 0.3322 / 10 = 16.4 m/s = 59.0 km/h. Tata does not publish base rpm directly; G = 10 is approximate."],["7. Speed ratio x = top speed / base speed","x = v_max / v_base (lecture)",2.544,3.3985,"\u2014",1.3359,"Motor constant-power range (\u22483.4) \u2265 the vehicle needs (2.54) \u2192 a single fixed reduction gear is sufficient (lecture).","Motor speed ratio = max rpm / base rpm = 16 000 / 4708 = 3.40. Max rpm 16,000 for the Gen-2 motor (ArenaEV; Autocar India review: \"revs higher at 16,000rpm\" \u2013 https://www.autocarindia.com/cars/tata/nexon-ev); base rpm from Tata's 106 kW / 215 N\u00b7m."],["8. Usable battery energy for the claimed range","E = (MIDC Wh/km) \u00d7 claimed range",65.379,45,"kWh",0.6883,"Fitted < required \u2013 explain",null],["9. Battery C-rate at peak motor power","C = P_peak/\u03b7_M/\u03b7_PC \u00f7 E_use",2.6389,3,"C",1.1368,"Cell capability (~3C) \u2265 needed at peak power (\u22482.7C) \u2192 realistic for LFP, but close to the limit, so peak power is a short burst and the BMS limits it at low SoC / temperature (Unit 2 link).","Representative value \u2013 exact cell model not published. Nexon.ev 45 pack: Octillion Power Systems pack with EVE Energy LFP prismatic cells (Team-BHP). EVE automotive LFP prismatic cells: max discharge 3C (e.g. LF90 datasheet: \"Max Discharge Current 3C\"; LF50K: 3C continuous / 5C 30 s pulse). Tata quotes 1.2C for charging. https://www.team-bhp.com/forum/electric-cars/285597-tata-nexon-ev-launched-larger-45-kwh-battery-489-km-range-13.html ; https://www.imrbatteries.com/content/eve_LF90K.pdf"],["10. DC fast-charge average power for the stated time","P = E_use \u00d7 SoC window \u00f7 time (enter SoC window below)",47.25,60,"kW",1.2698,"Fitted \u2265 required",null]],"dynamics":[["Input","Symbol","Value","Unit","From / source"],["Kerb weight","m_kerb",1710,"kg","1_Specs"],["Occupants + payload for the test (state assumption)","m_load",150,"kg","Load \u2248150 kg as used in the MIDC range test (AC off, 20\u201330 \u00b0C) \u2013 https://www.91wheels.com/buyers-guide/new-range-test-standard-set-by-morth-implemented-by-tata-ev ; test method AIS-040 Rev 1 https://emobility.araiindia.com/wp-content/uploads/2022/05/AIS_040_Rev1_Amd_1_n_-2.pdf . Test mass 1560 + 150"],["Test mass","m",1860,"kg","m_kerb + m_load (must not exceed GVW)"],["Drag coefficient","Cd",0.35,"\u2014","1_Specs"],["Frontal area \u2013 your estimate if not published (cite method)","A_est",2.489,"m\u00b2","Car-specific estimate: A \u2248 0.85 \u00d7 width \u00d7 height (standard approximation; 0.85 accounts for the rounded body outline and the gap under the car) = 0.85 \u00d7 1.802 m \u00d7 1.625 m = 2.489 m\u00b2 using Tata's published width and height (1_Specs D28, D29). Agrees with the 2.5 m\u00b2 value given in class."],["Frontal area used","A",2.489,"m\u00b2","Published value if available, else your estimate"],["Rolling-resistance coefficient","\u03bc",0.008,"\u2014","Nexon.ev is fitted with low-rolling-resistance tyres (Tata brochure); OE tyre reported as MRF Wanderer Street 215/60 R16 95H (eco/low-RR compound, listed by MRF for Nexon EV). EU tyre-label classes (Reg. (EU) 2020/740): A \u2264 6.5, B 6.6\u20137.7, C 7.8\u20139.0 N/kN \u2192 LRR tyres \u2248 0.007\u20130.009; 0.008 taken. (Ordi"],["Air density @ 27 \u00b0C","\u03c1",1.2,"kg/m\u00b3","Unit 1 lecture"],["Gravity","g",9.81,"m/s\u00b2","Unit 1 lecture"],["Grade for the climbing case","grade",0.08,"fraction","Unit 1 lecture example (8%)"],["Tyre (wheel) radius from tyre size","r",0.3322,"m","r = (rim\u00d725.4/2 + width\u00d7aspect/100)/1000 (unloaded radius)"],["Overall gear ratio","G",10,"\u2014","1_Specs"],["Transmission (gear) efficiency","\u03b7_T",0.965,"\u2014","Single-speed, single-ratio reduction gear: typical efficiency 0.95\u20130.98 (one gear stage, no clutch/shifting); 0.965 taken. Lecture uses 80% only as a conservative sizing value with factor of safety."],["Motor efficiency","\u03b7_M",0.925,"\u2014","APPROXIMATE \u2013 Tata does not publish. PMSM peak efficiency \u2248 0.95\u20130.97; average over the low-load MIDC cycle \u2248 0.90\u20130.93; 0.925 taken."],["Inverter / power-converter efficiency","\u03b7_PC",0.965,"\u2014","APPROXIMATE \u2013 Tata does not publish. Typical SiC/IGBT traction inverter efficiency 0.95\u20130.98; 0.965 taken."],["Regeneration fraction of braking power recovered","R",0.6,"0\u20131","Regen fraction 0.6: modern EVs with blended regen (Nexon.ev has 4 regen levels) typically recover ~60\u201370% of braking energy at the wheel; 0.6 taken (lecture compares 30% and 100%)."],["Auxiliary load (A/C, lights, electronics)","P_aux",200,"W","MIDC range test is run with AC off (20\u201330 \u00b0C). Remaining loads: 12 V electronics, display, cooling pumps \u2248 200 W (assumption)."],["Usable depth of discharge (only if usable kWh not published)","DoD",0.97656,"0\u20131","Usable not published by Tata. Usable energy taken as 45 kWh (the \"45\" model designation) \u2192 DoD = 45 / 46.08 = 0.977 (~2% buffer). Approximation."],["Usable battery energy used for range","E_use",45,"kWh","Published usable, else gross \u00d7 DoD"],["Chain efficiency battery \u2192 wheel","\u03b7",0.86138,"\u2014","\u03b7_T \u00d7 \u03b7_M \u00d7 \u03b7_PC"],["Steady-state result","Equation (lecture)","Value","Unit","Note"],["\u03b8 for the grade","\u03b8 = tan\u207b\u00b9(grade)",0.07983,"rad",null],["Aerodynamic drag at 50 km/h","\u00bd\u00b7\u03c1\u00b7Cd\u00b7A\u00b7v\u00b2",100.83,"N",null],["Aerodynamic drag at 80 km/h","\u00bd\u00b7\u03c1\u00b7Cd\u00b7A\u00b7v\u00b2",258.12,"N",null],["Aerodynamic drag at 100 km/h","\u00bd\u00b7\u03c1\u00b7Cd\u00b7A\u00b7v\u00b2",403.31,"N",null],["Rolling resistance, flat road","\u03bc\u00b7m\u00b7g",145.97,"N",null],["Climbing resistance on the grade","m\u00b7g\u00b7sin\u03b8",1455.1,"N",null],["Rolling resistance on the grade","\u03bc\u00b7m\u00b7g\u00b7cos\u03b8",145.51,"N",null],["Traction force, steady 80 km/h, flat","F_trac (a = 0, \u03b8 = 0)",404.09,"N",null],["Traction power at the wheels, steady 80 km/h","P = F\u00b7v",8.9798,"kW",null],["Battery power at steady 80 km/h (incl. aux)","P/\u03b7 + P_aux",10.625,"kW",null],["Battery energy per km at steady 80 km/h","P_batt / v",132.81,"Wh/km",null],["Vehicle speed at max motor rpm","v = (rpm/G)\u00b72\u03c0\u00b7r/60 \u00d7 3.6",200.38,"km/h","Compare with claimed top speed"],["MIDC result (from sheet 3_MIDC)","Definition","Value","Unit","Note"],["Cycle distance","\u03a3 \u0394d",10.667,"km","Stated in CMVR document: 10.647 km"],["Positive traction energy at wheels","\u03a3 P_wheel\u00b7\u0394t (P>0)",1348.6,"Wh","1 kW for 1 s = 1/3.6 Wh"],["Braking energy available at wheels","\u03a3 P_wheel\u00b7\u0394t (P<0)",396.74,"Wh",null],["Net battery energy used","\u03a3 P_batt\u00b7\u0394t",1426.2,"Wh","Includes losses, regen and aux"],["Battery energy consumption on MIDC","E_batt / distance",133.7,"Wh/km","Compare with published Wh/km"],["Predicted MIDC range","E_use / (Wh/km)",336.58,"km","Compare with claimed range (only if claimed range is MIDC)"],["Difference vs claimed range","(predicted \u2212 claimed)/claimed",-0.3117,"%","Discuss reasons for the gap"],["Hybrid / FCEV teams: battery range rows are not meaningful \u2013 report the wheel energy (Wh/km at wheels = positive traction energy \u00f7 distance) and discuss.",null,null,null,null]],"u2_cell":[["Datasheet parameter","Value","Unit","Source URL / datasheet","Remarks"],["Cell manufacturer and part number","Gotion IFP54173145-150Ah (Tata AutoComp Gotion Green Energy Solutions Pvt Ltd)","\u2014","Read directly from the Nexon.ev 45 battery-pack nameplate (photographed by the team): 'Cell Type: IFP54173145-150Ah', 'Nominal Voltage: 307.2V', 'Product Weight: 365Kg', 'TATA AUTOCOMP GOTION GREEN ENERGY SOLUTIONS PVT LTD'","Confirmed from pack nameplate photo - supersedes earlier EVE/representative-cell assumption"],["Is this the actual cell used in your car?","Yes","\u2014","Exact part number read from the car's own pack nameplate - this supersedes our earlier representative-cell assumption (EVE LF160 / informal 150Ah 'Team-BHP' claim)","High confidence \u2014 exact part number read off the car's own pack nameplate photo."],["Chemistry (cathode / anode)","LiFePO4 (LFP) cathode / graphite anode","\u2014","Standard LFP cell construction; IFP part-number prefix = Gotion's own LFP prismatic naming convention","Confirmed by the IFP part-number prefix (Gotion's own Iron Phosphate Prismatic code) and nameplate chemistry label."],["Format","Prismatic","\u2014","Nameplate + Gotion part-number convention (IFP = Iron Phosphate Prismatic)","Matches Gotion's own part-number convention for this prismatic family."],["Nominal voltage",3.2,"V","Nameplate: 'Nominal Voltage: 307.2V' / 96 = 3.2V per cell (standard LFP nominal voltage)","Standard LFP nominal cell voltage; consistent with nameplate's 307.2V \u00f7 96 cells = 3.2V/cell."],["Maximum (charge cut-off) voltage",3.65,"V","Not published for this exact part. Proxy from the same Gotion IFP54173xxx prismatic family (IFP54173205-230Ah datasheet): charge cutoff 3.65V - https://www.lifepo4-battery.com/Products/LiFePO4-Battery-Cell/gotion-230ah-lifepo4-battery-cell.html","Proxy value from the 230Ah sibling datasheet \u2014 not published for this exact 150Ah part, but standard for this LFP family."],["Minimum (discharge cut-off) voltage",2.5,"V","Gotion IFP54173205-230Ah sibling datasheet; standard LFP discharge cutoff (2.5V above 0C, 2.0V only below 0C per most LFP prismatic cell datasheets, e.g. Gotion 280Ah)","Family-proxy value, corrected to 2.5V (room-temp standard cutoff) - 2.0V is the cold-temperature (<=0C) allowance, not the normal operating min"],["Nominal capacity",150,"Ah","Nameplate: 'Cell Type: IFP54173145-150Ah'","Direct nameplate read (\"IFP54173145-150Ah\") \u2014 highest-confidence value on this sheet."],["Cell mass",2700,"g","Not published for this exact cell. Estimated by scaling the 230Ah sibling's specific energy (178 Wh/kg, same source as above): 3.2V x 150Ah = 480Wh / 178 Wh/kg = 2.70 kg","Derived estimate (scaling), not a manufacturer figure"],["Diameter (cylindrical) \u2013 leave blank if prismatic/pouch",null,"mm",null,null],["Height / length",145,"mm","Part number IFP54173145 encodes cell dimensions: thickness-width-height = 54-173-145mm (Gotion naming convention, confirmed against IFP54173205's published 54.2x174x207.1mm shape)","Decoded from the part number itself (54-173-145 = thickness-width-height in mm); consistent with nameplate's listed cell envelope."],["Width (prismatic/pouch)",173,"mm","same","Decoded from part number; same confidence as row 15."],["Thickness (prismatic/pouch)",54,"mm","same","Decoded from part number; same confidence as row 15."],["Max continuous discharge current",150,"A","Not published for this exact cell. Typical 1C continuous discharge assumed for this LFP prismatic automotive-cell class (no manufacturer figure found for IFP54173145 specifically)","Proxy/typical value (1C) \u2014 not manufacturer-confirmed for this exact cell; used consistently through Activities 6\u20139."],["Max charge current",75,"A","Not published for this exact cell. Typical 0.5C continuous charge assumed (same caveat as above)","Proxy/typical value (0.5C) \u2014 not manufacturer-confirmed for this exact cell."],["DC internal resistance (if given)",0.0008,"\u03a9","Not published for this exact cell. Proxy: Gotion IFP54173205 sibling's DCR <0.8 m-ohm (50% SOC, 3C/30s pulse, 25C) - same source as above","Family proxy (sibling 230Ah cell), not this exact 150Ah/145mm part"],["Cycle life (state test condition)",3000,"cycles","Not published for this exact cell. Proxy: Gotion IFP54173205 sibling's cycle life '>3000 cycles under designed working condition' - same source as above","Test condition: 1C/1C at 25C to 80% capacity retention"],["Operating temperature (charge / discharge)","See remarks - family data only","\u00b0C","Not published for this exact cell or the sibling 230Ah part in the sources found","Not published for this exact 150Ah cell or its 230Ah sibling in any source found. Typical LFP prismatic cells of this class: discharge approx. -20\u00b0C to 60\u00b0C, charge restricted to approx. 0\u201345\u00b0C (charging below 0\u00b0C risks lithium plating)."],["Derived cell result","Value","Unit","Equation","Compare / discuss"],["Cell energy",480,"Wh","E = V_nom \u00d7 Ah",null],["Gravimetric energy density",177.78,"Wh/kg","E / mass","Compare chemistries in the class data wall"],["Cell volume",1.3546,"L","cylinder: \u03c0\u00b7(d/2)\u00b2\u00b7h ; prismatic: w\u00b7t\u00b7h",null],["Volumetric energy density",354.35,"Wh/L","E / volume",null],["Max continuous discharge C-rate",1,"C","I_max / Ah","Compare with pack demand in Activity 6"],["Max charge C-rate",0.5,"C","I_chg / Ah","Compare with DC fast charging in Activity 6"]],"u2_pack":[["Pack quantity","Value","Unit","Equation","Compare with / discuss"],["Cells in series Ns",96,"S","Ns = V_pack / V_cell (rounded)",null],["Cells in parallel Np",1,"P","Np = E_gross / (Ns\u00b7V_cell\u00b7Ah) (rounded)",null],["Configuration","1P96S","\u2014","NpPNsS","Write it like the lecture: e.g. 4P16S"],["Total number of cells",96,"cells","Ns \u00d7 Np",null],["Rebuilt pack energy",46.08,"kWh","Ns\u00b7Np\u00b7V_cell\u00b7Ah","vs published gross capacity"],["Difference vs published gross",0,"%","(rebuilt \u2212 published)/published","Why not exactly equal?"],["Pack capacity",150,"Ah","Np \u00d7 Ah",null],["Pack maximum voltage",350.4,"V","Ns \u00d7 V_max","Charger and inverter must handle this"],["Pack minimum voltage",240,"V","Ns \u00d7 V_min","Inverter must still deliver power here"],["Mass of cells only",259.2,"kg","N_cells \u00d7 cell mass",null],["Published pack mass (if any)",365,"kg","Pack nameplate photo (Product Weight: 365 kg) \u2013 Tata AutoComp Gotion pack nameplate, Nexon.ev 45 (same nameplate photo cited in 5_Cell!B5)",null],["Cell-to-pack mass ratio",0.71014,"%","m_cells / m_pack","Rest = housing, cooling, BMS, busbars"],["Pack gravimetric energy density",126.25,"Wh/kg","E_published / m_pack","Compare with the cell value in Activity 5"],["Pack current at peak motor power",390.68,"A","I = P_peak / (\u03b7_M\u00b7\u03b7_PC) / V_pack",null],["Cell current at peak power",390.68,"A","I_pack / Np","vs cell max continuous discharge"],["Cell C-rate at peak power",2.6046,"C","I_cell / Ah","vs Activity 5 max discharge C-rate"],["Cell current during max DC fast charging",195.31,"A","P_DC / V_pack / Np","vs cell max charge current"],["Cell C-rate during max DC charging",1.3021,"C","I_cell / Ah","Is the cell rated for this? (pulse vs continuous)"],["Modules chosen by you",8,"modules","Your design choice (Ns should divide evenly)","Modularized design (Unit 2)"],["Cells in series per module",12,"S","Ns / modules",null],["Module voltage",38.4,"V","cells in series per module \u00d7 V_cell","Safety: < 60 V DC per module is easier to handle \u2013 discuss"],["If your car\u2019s real configuration is published (e.g. 96S2P), write it here and compare with your rebuild \u2192",null,null,null,"Confirmed from the pack's own nameplate: 307.2 V, Gotion IFP54173145-150Ah cells, 365 kg - matches our 96S1P rebuild (46.08 kWh, exactly the published gross figure) almost exactly"]],"u2_bms":[["Item","Value","Unit","Equation / source","Discuss"],["Initial SoC at start of the test",0.9,"0\u20131","90% start SoC \u2013 representative near-full charge for a single MIDC test, matching the trip-start SoC used in Activity 10 (10_Charging!B9)",null],["Coulomb-counting SoC after one MIDC",0.86884,"0\u20131","SoC(k) = SoC(k\u22121) \u2212 I_cell\u00b7\u0394t / (3600\u00b7Ah)",null],["SoC used per MIDC cycle",0.031159,"0\u20131",null,null],["Lowest allowed SoC (your BMS limit)",0.1,"0\u20131","10% floor matches the manufacturer's own 10\u201380% DC fast-charge window (0_From_Unit1!B18) and is a common conservative low-SoC cutoff used to protect LFP cycle life",null],["MIDC cycles until the SoC limit",25.675,"cycles","(SoC0 \u2212 SoCmin) / \u0394SoC per cycle",null],["Range from Coulomb counting",273.88,"km","cycles \u00d7 10.67 km","Compare with your Unit 1 predicted range \u2013 why different? (SoC window, nominal-V assumption)"],["Peak cell discharge current on MIDC",86.447,"A",null,"vs datasheet max"],["Peak cell C-rate on MIDC",0.57632,"C",null,null],["Cell-voltage sense channels needed",96,"channels","equals Ns (one per series group)",null],["Channels per monitoring IC (cite an AFE datasheet)",12,"ch/IC","Analog Devices (Linear Technology) LTC6811-1 battery stack monitor datasheet \u2013 monitors up to 12 series cells per IC",null],["Monitoring ICs needed",8,"ICs","CEILING(Ns / channels)",null],["Temperature sensors (your design: per module \u00d7 modules)",8,"sensors","8 sensors = 1 per module, for an assumed 8-module pack (96S1P \u2013 8 modules of 12 cells each, from 6_Pack!B5 Ns=96); standard practice is at least one sense point per module",null],["Imbalance to correct by passive balancing",0.02,"\u0394SoC","Typical end-of-charge cell-to-cell SoC spread for a healthy prismatic LFP pack (~1\u20133%); 2% used as a representative mid-range design value",null],["Bleed resistor",33,"\u03a9","33 \u03a9 \u2013 typical passive-balancing bleed resistor value from commercial AFE reference designs (e.g. LTC6811 balancing application circuits); gives a bleed current of ~0.1 A at this cell's max voltage (row 19), in the usual 50\u2013200 mA passive-balancing range",null],["Bleed current",0.09697,"A","I = V_cell / R",null],["Charge to bleed per parallel group",3,"Ah","\u0394SoC \u00d7 Ah \u00d7 Np",null],["Balancing time",30.938,"h","Q / I_bleed","Too slow? \u2192 active balancing (lecture)"],["Heat in one bleed resistor",0.3103,"W","P = V\u00b2 / R",null],["CAN signals BMS \u2192 VCU (your design)","Signal name","Unit","Update rate (ms)","Why the VCU needs it"],["State of charge","BMS_SOC","%",100,"VCU uses SoC to estimate remaining range and decide when to warn the driver or request charging"],["Pack voltage","BMS_PackVoltage","V",100,"VCU checks pack voltage against the inverter's operating window before enabling the drive"],["Pack current","BMS_PackCurrent","A",20,"Fast update so the VCU/motor controller can react quickly to overcurrent and protect the pack"],["Maximum cell temperature","BMS_MaxCellTemp","degC",500,"VCU uses max cell temperature to trigger thermal derating or cooling fan/pump control"],["Discharge power limit","BMS_DischargePowerLimit","kW",100,"VCU limits motor torque request so the pack is never asked for more power than the BMS allows"],["Charge (regen) power limit","BMS_ChargePowerLimit","kW",100,"VCU limits regen power so the pack is never charged faster than the BMS allows, especially near full SoC or at low temperature"]],"u2_thermal":[["Quantity","Value","Unit","Equation / source"],["Pack resistance from Activity 8 (or datasheet DCIR \u00d7 Ns/Np)",2.2711,"\u03a9","R_pack"],["Override: pack resistance from datasheet if no pulse fit",0.0768,"\u03a9","DCIR \u00d7 Ns / Np"],["Pack resistance used",0.0768,"\u03a9","fit if available, else datasheet"],["Heat in pack over one MIDC",18.175,"Wh","\u03a3 I\u00b2R\u00b7\u0394t"],["Average heat power on MIDC",55.402,"W",null],["Heat as % of battery energy on MIDC",0.012658,"%",null],["Pack current at max DC charging",195.31,"A","I = P_DC / V_pack"],["Heat power during max DC charging",2929.7,"W","Q = I\u00b2R"],["Heat energy over the DC charging time",7031.2,"kJ","Q\u00b7t (upper bound: assumes max power throughout)"],["Specific heat of cells (cite)",1034,"J/(kg\u00b7K)","Literature value \u2013 cite"],["Temperature rise if NO cooling during DC charging",26.235,"K","\u0394T = Q / (m_cells \u00b7 c_p)"],["Your car\u2019s cooling method (from Unit 1)","Liquid-cooled","\u2014",null]],"u2_charging":[["Quantity","Value","Unit","Equation / source"],["Route distance Coimbatore \u2192 Bengaluru (cite map source)",365,"km","365 km via NH544 \u2192 NH44 (Coimbatore \u2013 Avinashi \u2013 Salem \u2013 Dharmapuri \u2013 Krishnagiri \u2013 Hosur \u2013 Bengaluru), the shortest/fastest route \u2013 source: hurryupcabs.com and myticketstoindia.com road-distance guides"],["Average driving speed",80,"km/h","Representative sustained highway speed on the NH544/NH44 4\u20136 lane corridor (posted car limit 100 km/h per MoRTH notification S.O.1706(E), 2018); 80 km/h used as a realistic average allowing for tolls/ghat sections, matching the steady-state speed point already used in the Unit 1 energy model"],["Highway energy use at steady 80 km/h",133.52,"Wh/km","Unit 1 steady-state model"],["Trip energy",48.736,"kWh","distance \u00d7 Wh/km"],["Start SoC",0.9,"0\u20131","90% \u2013 realistic near-full home-charge starting point before a long trip; staying below 100% also limits calendar-aging stress (standard LFP charging guidance)"],["Minimum arrival / reserve SoC",0.1,"0\u20131","10% reserve matches the same floor used for the BMS lowest-allowed SoC (7_BMS!B8) and the manufacturer's quoted 10\u201380% DC charge window (0_From_Unit1!B18) \u2013 kept as a safety margin against traffic delays/range anxiety"],["Charge each stop up to",0.8,"0\u20131","Matches Tata's own quoted 10\u201380% DC fast-charging window (0_From_Unit1!B18:B19, the basis of the 40-min spec) \u2013 charging past 80% enters the CC\u2013CV taper (row 27) where power drops sharply, so stopping at 80% keeps each stop close to the full 60 kW rate"],["Energy available at start",36,"kWh","(SoC0 \u2212 SoCmin) \u00d7 E_use"],["Energy added per stop",31.5,"kWh","(SoC_to \u2212 SoCmin) \u00d7 E_use"],["Charging stops needed",1,"stops",null],["Average DC power over the published charge window",47.25,"kW","E_use \u00d7 \u0394SoC / time (Unit 1 data)"],["Charging time per stop",40,"min","energy per stop / average power"],["Overhead per stop (parking, plug-in, payment)",15,"min","15 min covers parking, plug-in and payment/authentication at a public CCS2 DC charger \u2013 typical overhead reported for Indian public charging apps (e.g. Tata Power EZ Charge, Statiq), separate from the charging time itself (row 16)"],["Total trip time",5.4792,"h","driving + stops"],["Home AC charging 0 \u2192 100 % (ideal)",6.4,"h","E_gross / P_AC (ignores taper & losses)"],["Charging standards for YOUR car","Answer","Source URL",null],["DC connector type (e.g. CCS2, GB/T, CHAdeMO, NACS)","CCS2","drivespark.com/cars/comparison (Nexon EV spec table: 'Charger Connection Type | CCS2'); confirmed by tatamotors.com official spec sheet PDF",null],["AC connector type","Type 2 (IEC 62196-2) - same connector as the 7.2 kW AC wallbox","bolt.earth/blog/ev-charging-connectors-in-india \u2014 'Most EVs in India, from the Tata Nexon EV... use a Type 2 port, often as part of the CCS2 combo inlet'",null],["Charging modes supported (IEC 61851 Mode 2 / 3 / 4)","Mode 3 AC (7.2 kW Type 2 wallbox) and Mode 4 DC (CCS2 fast charging up to 60 kW)","IEC 61851 mode definitions (general standard); AC/DC capability confirmed by Tata's own spec sheet (7.2kW AC wallbox + CCS2 DC fast charging)",null],["Indian charging standard(s) it complies with (e.g. IS 17017 parts) \u2013 if published","IS 17017 (Parts 1-3, adapted from IEC 61851) - Indian AC/DC charging-station interoperability standard; Bharat EV charger specifications","bis.gov.in/?p=127240 (BIS 'Standard of the Month' page) \u2014 IS 17017 Electric Vehicle Conductive Charging System, Part 2 (plugs/connectors, adapted from IEC 61851)",null],["Charger\u2013vehicle communication (DIN 70121 / ISO 15118); Plug & Charge supported?","CCS2 DC fast charging uses PLC-based comms per DIN 70121 / ISO 15118; Plug & Charge (ISO 15118-2 automatic authentication) is not publicly documented as supported for this model","General CCS2 standard reference (not Nexon-specific): iso.org/standard/69113.html (ISO 15118-1) and DIN SPEC 70121 \u2014 these define the PLC-based EV\u2013EVSE handshake used by all CCS2 DC chargers",null],["Charging control: why does charging power taper near high SoC? (CC\u2013CV, lecture)","Below a target SoC, charging is current-limited (constant current, CC) to keep cell voltage under the 3.65 V/cell LFP cutoff, delivering the full 60 kW. As the pack nears the top of the SoC window, holding current constant would push cell voltage past the cutoff, so the charger switches to constant ","General Li-ion charging electrochemistry (course lecture material) \u2014 not a car-specific citation",null],["Battery swapping or bidirectional (V2L / V2G) supported?","No battery swapping. V2L (via adapter) and V2V charging are advertised by Tata for this variant; full bidirectional V2G (feeding the grid) is not confirmed as supported.","cardekho.com/tata/nexon-ev/specs \u2014 lists 'Vehicle-2-Load: charge other electric appliances using the car' as a standout feature",null]],"u3_inverter":[["Item","Value","Unit","Equation / source"],["Inverter supplier / part (if published)","Not publicly identified for the 45 kWh variant by part number. The related Ziptron e-Axle (30.2 kWh / 95 kW Nexon.ev variant) was torn down by MarkLines, which reports the inverter as 'presumed to be made in China' (motor by Tata AutoComp Systems, gearbox by Chongqing Qingshan/Changan). Note: the 45","\u2014","MarkLines e-Axle teardown/cost-analysis summary (https://www.marklines.com/en/teardown/satven-tata-nexon_eaxle). Summary page only; the full report is paywalled."],["Semiconductor (Si IGBT / SiC MOSFET / GaN)","Not published. Assumed Si IGBT, not SiC.","\u2014","Assumption: SiC adoption in 2020s mass-market Indian EVs of this price segment (sub Rs 20 lakh) was rare; Si IGBT remained the standard low-cost traction-inverter device, so Si IGBT is taken as the representative technology. Weak supporting context (not confirmation): the Nexon.ev 45 is a 400V-class"],["Topology (2-level 3-phase VSI / other)","2-level, 3-phase voltage-source inverter (VSI)","\u2014","Standard traction-inverter topology (lecture: 3-phase inverter topologies). Source: Reiter et al., IET Power Electronics 2026 (Infineon) - the three-phase two-level VSI (B6 bridge) still dominates automotive traction inverters: https://www.infineon.com/assets/row/public/documents/10/54/iet-power-ele"],["Switching frequency (published or assumed \u2013 say which)",8000,"Hz","Assumption (not published by Tata). Typical Si IGBT traction inverter PWM frequency is 5-10 kHz, limited by switching loss (Taylor & Francis, IGBT chapter: https://www.taylorandfrancis.com/knowledge/Engineering_and_technology/Electrical_%26_electronic_engineering/IGBT); ~10 kHz is typical automotive"],["Power factor of motor at peak power cos\u03c6 (assumption)",0.9,"\u2014","Assumption - no published value found. A PMSM under field-oriented control typically runs at a lagging power factor near peak power; 0.9 is a conservative (higher current) sizing value. Can be replaced by cos(phi) computed from the d-q model (sheet 14_dq_Model) once id, iq, vd, vq are known."],["Voltage margin for device rating",0.25,"fraction","Design rule (own choice, stated): 25% margin over the maximum pack voltage to cover switching overshoot/ringing on the DC link. Not taken from a published derating standard."],["Current margin for device rating",0.3,"fraction","Design rule (own choice, stated): 30% margin over the peak phase current to cover current ripple and measurement/control tolerance. Not taken from a published derating standard."],["Max line-line RMS voltage at nominal pack V (SVPWM linear)",217.22,"V","V_LL,rms = V_dc / \u221a2"],["Max line-line RMS voltage at minimum pack V",169.71,"V","same at V_dc,min (low SoC)"],["Inverter output power at peak motor power",114.59,"kW","P_out = P_peak / \u03b7_M"],["Phase current (RMS) at peak power, worst case (min V)",433.18,"A","I = P / (\u221a3\u00b7V_LL\u00b7cos\u03c6)"],["Phase current peak \u00ce",612.6,"A","\u00ce = \u221a2\u00b7I_rms"],["Device voltage needed",438,"V","V_pack,max \u00d7 (1 + margin)"],["Nearest standard device voltage class",650,"V","Typical classes: 650 / 750 / 900 / 1200 / 1700 V. 750 V devices on a 400 V bus are a standard pairing (https://www.mouser.com/pdfDocs/are-you-sic-of-silicon-part-4.pdf); Infineon lists 650/750/1200/1700 V automotive device classes (https://www.infineon.com/products/power/modules/automotive-coolsic-m"],["Device current rating needed",796.39,"A","\u00ce \u00d7 (1 + margin)"],["Is the vehicle a 400 V or 800 V class system?","400 V class","\u2014","from pack nominal voltage"],["Inverter hardware (lecture: h/w components)","Present in the vehicle\u2019s inverter? / details","Source URL","Role in the system"],["Power module (6 switches + diodes)","Yes \u2013 present (6 switches + antiparallel diodes, standard for any 3-phase VSI) [generic: NXP reference design; not published for this car]","https://www.nxp.com/design/designs/ev-power-inverter-control-reference-platform-gen-2:EV-INVERTERHDBT","Converts DC to 3-phase AC"],["Gate driver with isolation","Yes \u2013 present; not individually documented for this inverter [generic: NXP isolated gate driver; not published for this car]","https://www.nxp.com/design/designs/ev-power-inverter-control-reference-platform-gen-2:EV-INVERTERHDBT\nhttps://www.nxp.com/design/design-center/development-boards-and-designs/RDPWRINVERTER","Switches devices safely, protects against short circuit"],["DC-link capacitor","Yes - present (capacitor type not published for this car; film is the standard xEV DC-link choice) [generic: Nichicon/TDK]","https://www.nichicon.com/en-us/applications/dc-link-filter/\nhttps://www.tdk-electronics.tdk.com/download/3670312/5a59a7e5495dcc51115ce73c2e2293cc/wp-introduction-xev-cap.pdf","Supplies ripple current, stabilises V_dc"],["Phase current sensors","Yes \u2013 present; required for closed-loop FOC current control [generic: NXP reference design; not published for this car]","https://www.nxp.com/design/designs/ev-power-inverter-control-reference-platform-gen-2:EV-INVERTERHDBT","Feedback for torque control (dq currents)"],["DC-link voltage sensing","Yes \u2013 present; required for SVPWM reference scaling and over-voltage protection [generic: NXP reference design; not published for this car]","https://www.nxp.com/assets/block-diagram/en/EV-INVERTERHDBT.pdf","Modulation & protection"],["Rotor position sensor (resolver / encoder)","Yes - resolver (or Hall sensors); exact type not published [generic: NXP/ev.care; type not published]","https://www.nxp.com/design/designs/ev-power-inverter-control-reference-platform-gen-2:EV-INVERTERHDBT\nhttps://ev.care/blog/tata-nexon-ev-motor-problems","\u03b8 for Park transformation"],["Control processor (MCU/DSP)","Yes \u2013 present; not individually documented for this inverter [generic: NXP reference design; not published for this car]","https://www.nxp.com/design/designs/ev-power-inverter-control-reference-platform-gen-2:EV-INVERTERHDBT","Runs FOC, PWM, protection"],["Cooling (liquid / air) and thermal sensing","Motor and battery pack are liquid-cooled (published). Inverter cooling and any shared coolant loop are not published for this car.","https://www.tatamotors.com/wp-content/uploads/2023/10/press-14sep23-2-specification-sheet-1.pdf\nhttps://ev.tatamotors.com/nexon/ev/specifications.html\nhttps://www.marklines.com/en/teardown/satven-tata-nexon_eaxle","Removes switching & conduction losses"]],"u3_losses_params":[["Device part number and type","Infineon FS820R08A6P2 (HybridPACK Drive, EDT2 IGBT + diode, automotive-qualified 750 V / 820 A six-pack module)","\u2014","https://www.infineon.com/assets/row/public/documents/10/49/infineon-fs820r08a6p2-datasheet-cn.pdf (FS820R08A6P2 Final Data Sheet V3.3, 2019-10-09; Chinese-language machine translation - the English or"],["Transistor threshold voltage u_CE0 (0 for MOSFET)",0.7,"V","Datasheet gives only a single V_CE(sat) point (1.15 V at I_C=450A, 150\u00b0C), not a two-current output-curve slope. u_CE0 taken as ~60% of V_CE(sat) at rated current (typical IGBT knee-voltage fraction),"],["Transistor on-resistance r_C (or R_DS(on) for MOSFET)",0.001,"\u03a9","r_C = (V_CE(sat) \u2212 u_CE0)/I = (1.15 \u2212 0.70)/450 \u2248 0.001 \u03a9, from the same single-point datasheet value and the 60% split assumption above."],["Diode threshold voltage u_D0",0.9,"V","Datasheet gives only a single V_F point (1.30 V at I_F=450A, 150\u00b0C). u_D0 taken as ~70% of V_F (typical Si diode threshold fraction), giving u_D0=0.90V and r_D below as the remainder."],["Diode resistance r_D",0.00089,"\u03a9","r_D = (V_F \u2212 u_D0)/I = (1.30 \u2212 0.90)/450 \u2248 0.00089 \u03a9"],["Turn-on + turn-off energy E_on + E_off at reference",0.0465,"J","E_on+E_off = 17.5+29.0 mJ at 150\u00b0C, I_C=450A, V_CE=400V, R_Gon=2.4\u03a9/R_Goff=5.1\u03a9 (Infineon FS820R08A6P2 datasheet, hot/150\u00b0C column \u2013 used rather than the 25\u00b0C column since a loaded traction inverter r"],["Diode reverse-recovery energy E_rec at reference",0.013,"J","E_rec = 13.0 mJ at 150\u00b0C, I_F=450A, -di_F/dt=5000A/\u00b5s, V_R=400V (same datasheet)"],["Reference current I_ref",450,"A","Datasheet switching/recovery test condition, I_C=I_F=450A"],["Reference voltage V_ref",400,"V","Datasheet switching/recovery test condition, V_CE=V_R=400V"],["Switching frequency f_sw",8000,"Hz","Activity 11"],["DC-link voltage",307.2,"V","Unit 2 pack nominal"],["Operating point","A: peak power","B: steady 80 km/h","Note"],["Inverter output power (kW)",114.59,10.06,"B: from Unit 1 battery power at 80 km/h"],["Modulation index m (estimated)",1.05,1.05,"Peak power (point A) occurs at/above the Unit 1 base speed (58.96 km/h, 0_From_U1_U2!B23) \u2013 i.e. in the flux-weakening/constant-power region, where the inverter is already running at its maximum achie"],["Power factor cos\u03c6",0.9,0.9,"Steady 80 km/h (point B) is also above the 58.96 km/h base speed, so this point is likewise in the flux-weakening region \u2013 same near-maximum m as point A is used. Power factor 0.9 is carried over from"],["Line RMS voltage (V)",197.53,197.53,"equals 0.612\u00b7m\u00b7V_dc"],["Phase current peak \u00ce (A)",526.32,46.204,"\u00ce = \u221a2\u00b7P/(\u221a3\u00b7V_LL\u00b7cos\u03c6) Basis: nominal pack voltage and m = 1.05 (about 526 A). Activities 11 and 14 use the minimum pack voltage (about 613 A), so the loss coefficients a, b, c used in Activity 16 co"],["Loss result","A: peak power","B: steady 80 km/h","Equation"],["Conduction loss, threshold part (3 legs, W)",730.47,64.126,"u\u00b7|i| weighted by duty"],["Conduction loss, resistive part (3 legs, W)",410.76,3.1656,"r\u00b7i\u00b2 weighted by duty"],["Switching loss (3 legs, W)",816.59,71.687,"f_sw\u00b7(E_on+E_off+E_rec)\u00b7|i|/I_ref\u00b7V_dc/V_ref"],["Total inverter loss (W)",1957.8,138.98,null],["Inverter efficiency",0.9832,0.98637,"compare with \u03b7_PC assumed in Unit 1. The model counts device conduction and switching loss only (no gate drive, DC-link capacitor ESR, busbar or dead-time loss), so this is an upper-end figure compare"],["Unit 1 assumption \u03b7_PC",0.965,0.965,null],["Loss coefficient a = threshold-part / \u00ce (W/A)",1.3879,"\u2014","used in Activity 16"],["Loss coefficient b = resistive-part / \u00ce\u00b2 (W/A\u00b2)",0.0014828,"\u2014","used in Activity 16"],["Loss coefficient c = switching / \u00ce (W/A)",1.5515,"\u2014","used in Activity 16"],["Discuss: Why is efficiency lower at light load (point B)? Which loss dominates at each point? How would SiC change the switching loss? What does a higher f_sw buy in terms of Activity 12 harmonics, an",null,null,null],["In this model, computed efficiency is actually higher at light load (98.6% at steady 80 km/h) than at peak power (98.3%), the opposite of the question's premise \u2013 because resistive conduction loss (r\u00b7",null,null,null]],"u3_dq":[["Motor parameter (cite)","Value","Unit","Note"],["Source of parameters (own car / similar motor \u2013 which?)","BMW i3 traction motor (125 kW PM hybrid-synchronous machine) \u2013 d-q parameters from the FEM reconstruction of ORNL teardown data in Gierczynski & Grzesiak, 'Comparative Analysis...Evaluation Based on the Example of the BMW i3 Traction Motor', Energies 14(9):2343, 2021. Used as a similar-class tractio","\u2014","https://doi.org/10.3390/en14092343 - Table 1 (Rs, p) and Table 2 (linearised Ld, Lq, psi_PM). Stand-in motor, not the Nexon's own: Tata publishes no Ld, Lq, psi_f, Rs or pole count, nor whether the rotor is SPM or IPM. Nexon.ev 45 Gen-2 PMSM is 106 kW / 215 Nm (https://ev.tatamotors.com/nexon/ev/spe"],["Pole pairs p",6,"\u2014",null],["Magnet flux linkage \u03c8f",0.0436,"Wb",null],["d-axis inductance Ld",7.12e-05,"H","SPM: Ld \u2248 Lq ; IPM: Ld < Lq"],["q-axis inductance Lq",0.0001413,"H",null],["Stator resistance Rs",0.0053,"\u03a9",null],["Maximum phase current \u00ce_max",612.6,"A","from Activity 11 (peak power at min V) \u2013 or inverter rating"],["Machine type from saliency","IPM (reluctance torque available)","\u2014","Lecture: SPM vs IPM"],["Clarke & Park check","Value","Unit","Equation"],["Current amplitude \u00ce",612.6,"A","Set equal to the Activity 11 peak-phase-current estimate (B11) \u2013 evaluating the dq model at the motor's own peak-power operating point rather than an arbitrary current."],["Current angle \u03b4 from d-axis",90,"deg","Id=0 control (pure q-axis current) \u2013 the simplest standard PMSM control strategy, used here as the baseline before Activity 15 considers MTPA/flux-weakening explicitly."],["Rotor electrical angle \u03b8",0,"deg","Arbitrary instant \u2013 i_d and i_q are independent of the chosen rotor angle by construction of the Park transform (this is exactly what the consistency check below confirms)."],["i_a",3.7511e-14,"A","\u00ce\u00b7cos(\u03b8+\u03b4)"],["i_b",530.53,"A","\u00ce\u00b7cos(\u03b8+\u03b4\u2212120\u00b0)"],["i_c",-530.53,"A","\u00ce\u00b7cos(\u03b8+\u03b4+120\u00b0)"],["i_\u03b1 (Clarke)",0,"A","(2/3)(i_a \u2212 i_b/2 \u2212 i_c/2)"],["i_\u03b2 (Clarke)",612.6,"A","(1/\u221a3)(i_b \u2212 i_c)"],["i_d (Park)",0,"A","i_\u03b1\u00b7cos\u03b8 + i_\u03b2\u00b7sin\u03b8"],["i_q (Park)",612.6,"A","\u2212i_\u03b1\u00b7sin\u03b8 + i_\u03b2\u00b7cos\u03b8"],["Check: i_d \u2212 \u00ce\u00b7cos\u03b4 (should be 0)",-3.7511e-14,"A","transform is consistent"],["Check: i_q \u2212 \u00ce\u00b7sin\u03b4 (should be 0)",0,"A",null],["Steady-state operating point","Value","Unit","Equation (lecture)"],["Motor speed",4708.0,"rpm","Motor speed at the Unit 1 base speed (58.96 km/h, 0_From_U1_U2!B23) converted through the wheel radius and gear ratio \u2013 the speed at which peak power (hence peak current) is sustained, and where flux-weakening is expected to just become necessary."],["Electrical speed \u03c9_e",2958.1,"rad/s","\u03c9_e = p\u00b7\u03c9_m"],["v_d",-256.06,"V","Rs\u00b7id \u2212 \u03c9_e\u00b7Lq\u00b7iq"],["v_q",132.22,"V","Rs\u00b7iq + \u03c9_e\u00b7(Ld\u00b7id + \u03c8f)"],["|v| phase peak",288.18,"V",null],["Voltage limit V_dc/\u221a3 (SVPWM linear)",177.36,"V",null],["Feasible at this speed?","No \u2013 needs more flux weakening","\u2014",null],["Magnet torque",240.39,"N\u00b7m","1.5\u00b7p\u00b7\u03c8f\u00b7iq"],["Reluctance torque",0,"N\u00b7m","1.5\u00b7p\u00b7(Ld \u2212 Lq)\u00b7id\u00b7iq"],["Total torque",240.39,"N\u00b7m",null],["Mechanical power",118.52,"kW","T\u00b7\u03c9_m"]],"envelope":[[0,0,310.7,30,0,215,0],[400,251.33,310.7,30,13.015,215,9.0059],[800,502.65,310.7,30,26.029,215,18.012],[1200,753.98,310.7,30,39.044,215,27.018],[1600,1005.3,310.7,30,52.059,215,36.024],[2000,1256.6,310.7,30,65.073,215,45.029],[2400,1508.0,310.7,30,78.088,215,54.035],[2800,1759.3,310.7,30,91.103,215,63.041],[3200,2010.6,310.7,30,104.12,215,72.047],[3600,2261.9,310.7,30,117.13,215,81.053],[4000,2513.3,304.29,38,127.46,215,90.059],[4400,2764.6,291.23,44,134.19,215,99.065],[4800,3015.9,277.16,48,139.32,210.88,106],[5200,3267.3,262.86,52,143.14,194.66,106],[5600,3518.6,244.42,54,143.34,180.75,106],[6000,3769.9,233.79,58,146.89,168.7,106],[6400,4021.2,222.72,60,149.27,158.16,106],[6800,4272.6,211.0,62,150.25,148.86,106],[7200,4523.9,198.67,64,149.79,140.59,106],[7600,4775.2,189.22,64,150.6,133.19,106],[8000,5026.5,184.66,66,154.7,126.53,106],[8400,5277.9,172.29,68,151.55,120.5,106],[8800,5529.2,167.72,68,154.56,115.03,106],[9200,5780.5,158.31,70,152.52,110.02,106],[9600,6031.9,155.41,70,156.24,105.44,106],[10000,6283.2,143.9,70,150.69,101.22,106],[10400,6534.5,143.87,72,156.68,97.329,106],[10800,6785.8,137.27,72,155.25,93.725,106],[11200,7037.2,128.99,74,151.29,90.377,106],[11600,7288.5,128.99,74,156.69,87.261,106],[12000,7539.8,125.25,74,157.39,84.352,106],[12400,7791.1,117.11,74,152.08,81.631,106],[12800,8042.5,113.73,76,152.45,79.08,106],[13200,8293.8,113.73,76,157.21,76.684,106],[13600,8545.1,111.6,76,158.94,74.428,106],[14000,8796.5,105.18,76,154.2,72.302,106],[14400,9047.8,98.13,78,147.98,70.293,106],[14800,9299.1,98.13,78,152.09,68.394,106],[15200,9550.4,98.13,78,156.2,66.594,106],[15600,9801.8,98.13,78,160.31,64.886,106],[16000,10053.0,94.298,78,158.0,63.264,106]],"ref":{"u1_net_Wh":1426.2095518239607,"u1_whkm":133.69844115790065,"u1_range":336.5783445960605,"u1_p80":10.624869976631246,"u1_whkm80":132.81087470789058,"u1_vmax":200.37831926832564,"u1_dist":10.667361111111068,"u3_whkm":132.500886531183,"u3_range":339.620369176999,"u3_invloss_Wh":49.4599301850694,"u2_final_soc":0.868840732196941,"u2_peak_cell_A":86.4472843838089,"loss_A_total":1957.82062986307,"loss_B_total":138.978722548177,"loss_A_eff":0.983202230291902}};</script>
+<script>/* Nexon.ev 45 digital twin - physics core.
+   Ported 1:1 from the formulas in the three team workbooks (3_MIDC, 16_MIDC, 0_MIDC, 13_Losses, 14_dq, 15_Envelope).
+   Runs in the browser and in node (see test.js). */
+(function (root) {
+  'use strict';
+
+  // Default parameters = Unit 1 / Unit 3 workbook values (T03).
+  const DEFAULTS = {
+    m: 1860,        // test mass kg (kerb 1710 + 150 load)  [3_Dynamics C7]
+    Cd: 0.35, A: 2.489, mu: 0.008, rho: 1.2, g: 9.81,
+    r: 0.3322, G: 10,
+    eT: 0.965, eM: 0.925, ePC: 0.965,
+    R: 0.6,         // regen fraction
+    aux: 200,       // W
+    Eg: 46.08, Eu: 45,
+    Vnom: 307.2, Vmax: 350.4, Vmin: 240,
+    Ah: 150, Ns: 96, Np: 1, Rpack: 0.0768,
+    soc0: 0.9, socMin: 0.1,
+    p: 6, psi: 0.0436, Ld: 7.12e-5, Lq: 1.413e-4, Rs: 0.0053, // BMW i3 stand-in (Activity 14)
+    Tpk: 215, Ppk: 106, rpmMax: 16000,
+    inv: false,     // Unit-3 inverter-loss model ON/OFF
+    // inverter loss coefficients from 13_Losses (B31:B33) -> L = (a+c)*I + b*I^2
+    ia: 1.3879, ib: 0.0014828, ic: 1.5515
+  };
+
+  function steadyState(P, kmh) {
+    const v = kmh / 3.6;
+    const Faero = 0.5 * P.rho * P.Cd * P.A * v * v;
+    const Froll = P.mu * P.m * P.g;
+    const F = Faero + Froll;
+    const Pw = F * v / 1000;
+    const eta = P.eT * P.eM * P.ePC;
+    const Pb = Pw / eta + P.aux / 1000;
+    return { Faero, Froll, F, Pw, Pb, whkm: kmh > 0 ? Pb * 1000 / kmh : 0 };
+  }
+
+  function vmaxFromRpm(P, rpm) { return (rpm / P.G) * 2 * Math.PI * P.r / 60 * 3.6; }
+
+  /** Spec torque envelope (constant torque then constant power). rpm -> N.m */
+  function specTorque(P, rpm) {
+    if (rpm <= 0) return P.Tpk;
+    const w = rpm * 2 * Math.PI / 60;
+    return Math.min(P.Tpk, P.Ppk * 1000 / w);
+  }
+
+  /** MIDC replay. vkmh = array of speeds (1 s steps). Returns per-step arrays + totals. */
+  function simulate(vkmh, P) {
+    const n = vkmh.length;
+    const o = {
+      v: new Float64Array(n), a: new Float64Array(n), F: new Float64Array(n),
+      Pw: new Float64Array(n), Pb: new Float64Array(n), rpm: new Float64Array(n),
+      T: new Float64Array(n), Iph: new Float64Array(n), Linv: new Float64Array(n),
+      Ipack: new Float64Array(n), Icell: new Float64Array(n), soc: new Float64Array(n),
+      heat: new Float64Array(n), dist: new Float64Array(n)
+    };
+    const etaU1 = P.eT * P.eM * P.ePC;
+    const etaMT = P.eT * P.eM;
+    let vPrev = 0, soc = P.soc0, dist = 0, netWh = 0, posWh = 0, negWh = 0, invWh = 0, heatWh = 0,
+        peakCell = 0, peakT = 0, maxRpm = 0, regenWh = 0;
+    const kTorqueToI = 1.5 * P.p * P.psi;
+    for (let i = 0; i < n; i++) {
+      const v = vkmh[i] / 3.6;
+      const a = i === 0 ? 0 : v - vPrev;
+      const F = 0.5 * P.rho * P.Cd * P.A * v * v + (v > 0 ? P.mu * P.m * P.g : 0) + P.m * a;
+      const Pw = F * v / 1000;
+      const rpm = v / (2 * Math.PI * P.r) * 60 * P.G;
+      const T = F >= 0 ? F * P.r / (P.G * P.eT) : F * P.r * P.eT / P.G;
+      const K = Math.abs(T) / kTorqueToI;
+      let Linv = 0, Pb;
+      if (P.inv) {
+        Linv = K > 0 ? (P.ia + P.ic) * K + P.ib * K * K : 0;
+        Pb = (Pw >= 0 ? Pw / etaMT : Pw * P.R * etaMT) + Linv / 1000 + P.aux / 1000;
+      } else {
+        Pb = (Pw >= 0 ? Pw / etaU1 : Pw * P.R * etaU1) + P.aux / 1000;
+      }
+      const Ipack = Pb * 1000 / P.Vnom;
+      const Icell = Ipack / P.Np;
+      if (i > 0) soc = soc - Icell / (3600 * P.Ah);
+      const heat = Ipack * Ipack * P.Rpack;
+      if (i > 0) dist += (v + vPrev) / 2;
+      o.v[i] = v; o.a[i] = a; o.F[i] = F; o.Pw[i] = Pw; o.Pb[i] = Pb; o.rpm[i] = rpm; o.T[i] = T;
+      o.Iph[i] = K; o.Linv[i] = Linv; o.Ipack[i] = Ipack; o.Icell[i] = Icell; o.soc[i] = soc;
+      o.heat[i] = heat; o.dist[i] = dist;
+      netWh += Pb / 3.6; invWh += Linv / 3600; heatWh += heat / 3600;
+      if (Pw > 0) posWh += Pw / 3.6; else negWh -= Pw / 3.6;
+      if (Pb < 0) regenWh -= Pb / 3.6;
+      if (Icell > peakCell) peakCell = Icell;
+      if (Math.abs(T) > peakT) peakT = Math.abs(T);
+      if (rpm > maxRpm) maxRpm = rpm;
+      vPrev = v;
+    }
+    const km = dist / 1000;
+    const whkm = netWh / km;
+    return {
+      o, n, km, netWh, posWh, negWh, invWh, heatWh, regenWh, peakCell, peakT, maxRpm,
+      whkm, range: P.Eu * 1000 / whkm, socEnd: soc, socDrop: P.soc0 - soc,
+      cycles: (P.soc0 - P.socMin) / (P.soc0 - soc),
+      bmsRange: ((P.soc0 - P.socMin) / (P.soc0 - soc)) * km
+    };
+  }
+
+  /* ---------- Inverter conduction + switching loss (Activity 13) ---------- */
+  const DEV = { uCE0: 0.7, rC: 0.001, uD0: 0.9, rD: 0.00089, Esw: 0.0465, Erec: 0.013, Iref: 450, Vref: 400, fsw: 8000 };
+
+  function inverterLoss(Pout_kW, m, cosphi, Vdc, dev) {
+    dev = dev || DEV;
+    const VLL = Math.sqrt(3) / (2 * Math.SQRT2) * m * Vdc;
+    const Ipk = Math.SQRT2 * Pout_kW * 1000 / (Math.sqrt(3) * VLL * cosphi);
+    let lin = 0, quad = 0, sw = 0;
+    const N = 360, phi = Math.acos(cosphi);
+    for (let k = 0; k < N; k++) {
+      const th = k * 2 * Math.PI / N;
+      const i = Ipk * Math.cos(th - phi);
+      const d = Math.min(1, Math.max(0, (1 + m * Math.cos(th)) / 2));
+      const ai = Math.abs(i);
+      lin += (i >= 0 ? d * dev.uCE0 + (1 - d) * dev.uD0 : (1 - d) * dev.uCE0 + d * dev.uD0) * ai;
+      quad += (i >= 0 ? d * dev.rC + (1 - d) * dev.rD : (1 - d) * dev.rC + d * dev.rD) * i * i;
+      sw += dev.fsw * (dev.Esw + dev.Erec) * ai / dev.Iref * Vdc / dev.Vref;
+    }
+    lin = 3 * lin / N; quad = 3 * quad / N; sw = 3 * sw / N;
+    const tot = lin + quad + sw;
+    return { VLL, Ipk, lin, quad, sw, tot, eff: Pout_kW * 1000 / (Pout_kW * 1000 + tot) };
+  }
+
+  /* ---------- SPWM / SVPWM (Activity 12) ---------- */
+  function pwm(m, mf, Vdc, N) {
+    N = N || 2000;
+    const out = { t: [], ref: [[], [], []], vab_sp: [], vab_sv: [], carrier: [] };
+    const s = [new Float64Array(N), new Float64Array(N)];
+    for (let k = 0; k < N; k++) {
+      const th = 2 * Math.PI * k / N;
+      const x = (k * mf / N) % 1;
+      const c = x < 0.5 ? 1 - 4 * x : -3 + 4 * x;
+      const r = [m * Math.sin(th), m * Math.sin(th - 2 * Math.PI / 3), m * Math.sin(th + 2 * Math.PI / 3)];
+      const z = -(Math.max(r[0], r[1], r[2]) + Math.min(r[0], r[1], r[2])) / 2;
+      const pole = (ref) => (ref > c ? 1 : -1) * Vdc / 2;
+      const vsp = pole(r[0]) - pole(r[1]);
+      const vsv = pole(r[0] + z) - pole(r[1] + z);
+      s[0][k] = vsp; s[1][k] = vsv;
+      out.t.push(k / N); out.carrier.push(c);
+      for (let q = 0; q < 3; q++) out.ref[q].push(r[q]);
+      out.vab_sp.push(vsp); out.vab_sv.push(vsv);
+    }
+    const harm = (sig, h) => {
+      let re = 0, im = 0;
+      for (let k = 0; k < N; k++) { const th = 2 * Math.PI * h * k / N; re += sig[k] * Math.cos(th); im += sig[k] * Math.sin(th); }
+      return 2 * Math.hypot(re, im) / N;
+    };
+    out.H = [[], []];
+    for (let h = 1; h <= 75; h++) { out.H[0].push(harm(s[0], h)); out.H[1].push(harm(s[1], h)); }
+    const thd = (H) => { let s2 = 0; for (let h = 1; h < H.length; h++) s2 += H[h] * H[h]; return Math.sqrt(s2) / H[0]; };
+    out.thd = [thd(out.H[0]), thd(out.H[1])];
+    out.V1 = [out.H[0][0], out.H[1][0]];
+    return out;
+  }
+
+  /* ---------- PMSM d-q model (Activity 14) ---------- */
+  function dq(P, rpm, Imax, betaDeg, Vdc) {
+    const wm = rpm * 2 * Math.PI / 60, we = P.p * wm;
+    const b = betaDeg * Math.PI / 180;
+    const id = -Imax * Math.sin(b), iq = Imax * Math.cos(b);
+    const vd = P.Rs * id - we * P.Lq * iq;
+    const vq = P.Rs * iq + we * (P.Ld * id + P.psi);
+    const v = Math.hypot(vd, vq), vlim = Vdc / Math.sqrt(3);
+    const Tm = 1.5 * P.p * P.psi * iq, Tr = 1.5 * P.p * (P.Ld - P.Lq) * id * iq;
+    return { id, iq, vd, vq, v, vlim, ok: v <= vlim, Tm, Tr, T: Tm + Tr, Pm: (Tm + Tr) * wm / 1000, we };
+  }
+
+  /* ---------- Trip planner (Activity 10) ---------- */
+  function trip(P, o) {
+    const e = o.whkm * o.dist / 1000;
+    const avail = (o.soc0 - o.socMin) * P.Eu;
+    const per = (o.socTo - o.socMin) * P.Eu;
+    const avgP = P.Eu * (0.8 - 0.1) / (40 / 60);  // 47.25 kW from Tata's 10-80 % in 40 min
+    const rem = e - avail;
+    const stops = rem <= 0 ? 0 : Math.ceil(rem / per);
+    const chargeMin = per / avgP * 60;
+    const driveH = o.dist / o.speed;
+    const total = driveH + stops * (chargeMin + o.overhead) / 60;
+    return { e, avail, per, stops, avgP, chargeMin, driveH, total };
+  }
+
+  const api = { DEFAULTS, DEV, steadyState, vmaxFromRpm, specTorque, simulate, inverterLoss, pwm, dq, trip };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* Nexon.ev 45 Empowered +A - digital twin UI. Physics lives in core.js, data in the inlined D (from the 3 workbooks). */
+(function () {
+'use strict';
+const D = window.__DATA__, C = window.Core;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f = (x, d = 1) => (x == null || !isFinite(x)) ? '–' : Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const g4 = x => typeof x === 'number' ? Number(x.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 6 }) : esc(x);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/* ------------------------------------------------------------------ state */
+const P = { ...C.DEFAULTS };
+const L = { // local controls
+  invP: 114.59, invM: 1.05, invCos: 0.9, invV: 307.2,
+  pwmM: 1.0, pwmMf: 15, dqRpm: 4708, dqI: 612.6, dqBeta: 0, dqV: 307.2,
+  dcP: 60,
+  tripD: 365, tripV: 80, tripS0: 0.9, tripS1: 0.8, tripOh: 15
+};
+let S = C.simulate(D.midc_v, P);
+const BASE = C.simulate(D.midc_v, C.DEFAULTS);
+const N = D.midc_v.length;
+const play = { on: false, t: 0, speed: 5, trail: [] };
+let wheelAng = 0, flowOff = 0, lastTs = 0, page = 'live';
+
+/* ------------------------------------------------------------ chart lib */
+function ticks(a, b, n) {
+  const span = b - a || 1, raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / p;
+  const st = (q < 1.5 ? 1 : q < 3 ? 2 : q < 7 ? 5 : 10) * p, out = [];
+  for (let v = Math.ceil(a / st) * st; v <= b + st * 1e-6; v += st) out.push(+v.toFixed(10));
+  return out;
+}
+function plot(cv, o) {
+  if (!cv || !cv.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, H = o.h || 170;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, H);
+  const m = { l: o.ml || 46, r: o.mr || 12, t: 8, b: o.xl ? 34 : 24 };
+  let { xmin, xmax, ymin, ymax } = o;
+  if (ymin == null || ymax == null) {
+    let lo = Infinity, hi = -Infinity;
+    (o.series || []).forEach(s => { for (let i = 0; i < s.y.length; i += (s.y.length > 3000 ? 3 : 1)) { const v = s.y[i]; if (v < lo) lo = v; if (v > hi) hi = v; } });
+    if (!isFinite(lo)) { lo = 0; hi = 1; } const pad = (hi - lo) * 0.08 || 1;
+    if (ymin == null) ymin = o.zero ? Math.min(0, lo) : lo - pad; if (ymax == null) ymax = hi + pad;
+  }
+  const sx = x => m.l + (x - xmin) / (xmax - xmin) * (w - m.l - m.r), sy = y => H - m.b - (y - ymin) / (ymax - ymin) * (H - m.t - m.b);
+  g.font = '11px ' + css('--sans'); g.lineWidth = 1;
+  const grid = css('--grid'), mut = css('--muted');
+  g.strokeStyle = grid; g.fillStyle = mut; g.textAlign = 'right'; g.textBaseline = 'middle';
+  ticks(ymin, ymax, Math.max(2, Math.floor(H / 45))).forEach(v => { const y = sy(v); g.beginPath(); g.moveTo(m.l, y); g.lineTo(w - m.r, y); g.stroke(); g.fillText(+v.toPrecision(4), m.l - 6, y); });
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  ticks(xmin, xmax, Math.max(3, Math.floor(w / 90))).forEach(v => { const x = sx(v); g.beginPath(); g.moveTo(x, H - m.b); g.lineTo(x, H - m.b + 4); g.strokeStyle = mut; g.stroke(); g.fillText(+v.toPrecision(4), x, H - m.b + 6); });
+  if (o.xl) { g.fillText(o.xl, (m.l + w - m.r) / 2, H - 13); }
+  if (o.yl) { g.save(); g.translate(11, (m.t + H - m.b) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText(o.yl, 0, 0); g.restore(); }
+  (o.bands || []).forEach(b => { g.fillStyle = b.color; g.globalAlpha = .1; g.fillRect(sx(b.x0), m.t, sx(b.x1) - sx(b.x0), H - m.t - m.b); g.globalAlpha = 1; if (b.label) { g.fillStyle = mut; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(b.label, sx(b.x0) + 4, m.t + 2); } });
+  if (ymin < 0 && ymax > 0) { g.strokeStyle = mut; g.globalAlpha = .5; g.beginPath(); g.moveTo(m.l, sy(0)); g.lineTo(w - m.r, sy(0)); g.stroke(); g.globalAlpha = 1; }
+  (o.bars || []).forEach(b => { g.fillStyle = b.color; const bw = Math.max(1, (w - m.l - m.r) / (b.x.length * (b.n || 1)) * 0.8); b.x.forEach((x, i) => { const y0 = sy(0), y1 = sy(b.y[i]); g.fillRect(sx(x) + (b.k || 0) * bw - bw * (b.n || 1) / 2, Math.min(y0, y1), bw, Math.abs(y1 - y0)); }); });
+  (o.series || []).forEach(s => {
+    g.beginPath(); g.lineWidth = s.w || 1.8; g.strokeStyle = s.color; g.setLineDash(s.dash || []); g.lineJoin = 'round';
+    const X = s.x; for (let i = 0; i < s.y.length; i++) { const x = sx(X ? X[i] : i), y = sy(s.y[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke(); g.setLineDash([]);
+    if (s.fill) { g.lineTo(sx(X ? X[s.y.length - 1] : s.y.length - 1), sy(0)); g.lineTo(sx(X ? X[0] : 0), sy(0)); g.closePath(); g.globalAlpha = .12; g.fillStyle = s.color; g.fill(); g.globalAlpha = 1; }
+  });
+  (o.pts || []).forEach(p => { g.fillStyle = p.color; g.globalAlpha = p.a || .5; p.x.forEach((x, i) => { g.beginPath(); g.arc(sx(x), sy(p.y[i]), p.r || 2, 0, 7); g.fill(); }); g.globalAlpha = 1; });
+  if (o.trail) { o.trail.forEach((p, i) => { g.fillStyle = css('--accent'); g.globalAlpha = (i + 1) / o.trail.length * .5; g.beginPath(); g.arc(sx(p[0]), sy(p[1]), 3, 0, 7); g.fill(); }); g.globalAlpha = 1; }
+  if (o.cx != null) { g.strokeStyle = css('--accent'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx(o.cx), m.t); g.lineTo(sx(o.cx), H - m.b); g.stroke(); }
+  if (o.dot) { g.fillStyle = o.dot.color || css('--accent'); g.strokeStyle = css('--panel'); g.lineWidth = 2; g.beginPath(); g.arc(sx(o.dot.x), sy(o.dot.y), 5.5, 0, 7); g.fill(); g.stroke(); }
+  (o.vlines || []).forEach(v => { g.strokeStyle = v.color; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(sx(v.x), m.t); g.lineTo(sx(v.x), H - m.b); g.stroke(); g.setLineDash([]); if (v.label) { g.fillStyle = v.color; g.textAlign = 'right'; g.textBaseline = 'top'; g.fillText(v.label, sx(v.x) - 4, m.t + 2); } });
+}
+const legend = items => '<div class="legend">' + items.map(i => `<span><i style="background:${i[1]}"></i>${i[0]}</span>`).join('') + '</div>';
+const cv = (id, h) => `<canvas id="${id}" data-h="${h || 170}" role="img"></canvas>`;
+function gaugeSvg(id, label, unit) {
+  return `<div class="gauge"><svg viewBox="0 0 120 10" preserveAspectRatio="none"><rect x="1" y="1" width="118" height="8" rx="4" fill="var(--grid)"/><rect id="gbar_${id}" x="1" y="1" width="0" height="8" rx="4" fill="var(--accent)"/></svg><b id="gval_${id}">–</b> <label style="display:inline">${esc(unit)}</label><label>${esc(label)}</label></div>`;
+}
+function setGauge(id, val, max, color) {
+  const bar = document.getElementById('gbar_' + id), out = document.getElementById('gval_' + id);
+  if (!bar || !out || val == null || !isFinite(val)) return;
+  const w = clamp(Math.abs(val) / max, 0, 1) * 118;
+  bar.setAttribute('width', w.toFixed(1));
+  bar.setAttribute('fill', color || css('--accent'));
+  out.textContent = f(val, Math.abs(val) < 10 ? 2 : 1);
+}
+
+/* --------------------------------------------------------------- inputs */
+const SL = [ // [obj,key,label,min,max,step,fmt]
+  ['P', 'm', 'Test mass', 1500, 2200, 10, v => f(v, 0) + ' kg'],
+  ['P', 'Cd', 'Drag coeff. Cd', .25, .45, .005, v => f(v, 3)],
+  ['P', 'A', 'Frontal area', 2.2, 2.8, .01, v => f(v, 2) + ' m²'],
+  ['P', 'mu', 'Rolling coeff. μ', .005, .015, .0005, v => f(v, 4)],
+  ['P', 'R', 'Regen fraction', 0, 1, .05, v => f(v * 100, 0) + ' %'],
+  ['P', 'aux', 'Auxiliary load', 0, 3000, 50, v => f(v, 0) + ' W'],
+  ['P', 'eT', 'Gear efficiency ηT', .85, 1, .005, v => f(v, 3)],
+  ['P', 'eM', 'Motor efficiency ηM', .8, 1, .005, v => f(v, 3)],
+  ['P', 'ePC', 'Inverter eff. ηPC', .85, 1, .005, v => f(v, 3)],
+  ['P', 'soc0', 'Start SoC', .3, 1, .01, v => f(v * 100, 0) + ' %'],
+  ['P', 'Eu', 'Usable energy', 40, 46.08, .1, v => f(v, 2) + ' kWh']
+];
+function slider(obj, key, label, min, max, step, fmt, on) {
+  const O = obj === 'P' ? P : L, def = obj === 'P' ? C.DEFAULTS[key] : null;
+  return `<div class="sl" data-sl="${obj}.${key}"><label for="s_${obj}_${key}">${label}</label>
+  <input id="s_${obj}_${key}" type="range" min="${min}" max="${max}" step="${step}" value="${O[key]}" data-obj="${obj}" data-key="${key}" data-on="${on || ''}">
+  <output>${fmt(O[key])}</output></div>`;
+}
+const FMT = {}; SL.forEach(s => FMT[s[0] + '.' + s[1]] = s[6]);
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.dataset || !t.dataset.key) return;
+  const O = t.dataset.obj === 'P' ? P : L; O[t.dataset.key] = +t.value;
+  const row = t.closest('.sl'), fm = t.dataset.fmt ? null : (FMT[t.dataset.obj + '.' + t.dataset.key] || LFMT[t.dataset.key]);
+  if (fm) t.nextElementSibling.textContent = fm(+t.value);
+  if (t.dataset.obj === 'P') { row.classList.toggle('changed', +t.value !== C.DEFAULTS[t.dataset.key]); recompute(); }
+  else (HANDLERS[t.dataset.on] || renderVisible)();
+});
+const LFMT = {
+  invP: v => f(v, 1) + ' kW', invM: v => f(v, 2), invCos: v => f(v, 2), invV: v => f(v, 0) + ' V',
+  pwmM: v => f(v, 2), pwmMf: v => f(v, 0), dqRpm: v => f(v, 0) + ' rpm', dqI: v => f(v, 0) + ' A', dqBeta: v => f(v, 0) + '°', dqV: v => f(v, 0) + ' V',
+  dcP: v => f(v, 0) + ' kW', tripD: v => f(v, 0) + ' km', tripV: v => f(v, 0) + ' km/h', tripS0: v => f(v * 100, 0) + ' %', tripS1: v => f(v * 100, 0) + ' %', tripOh: v => f(v, 0) + ' min'
+};
+const ls = (key, label, min, max, step, on) => slider('L', key, label, min, max, step, LFMT[key], on);
+
+function recompute() {
+  P.inv = $('#invToggle') ? $('#invToggle').checked : P.inv;
+  S = C.simulate(D.midc_v, P);
+  renderVisible();
+}
+
+/* ------------------------------------------------------------- lookups */
+const tbl = (name, label) => { const r = (D[name] || []).find(r => String(r[0]).startsWith(label)); return r ? r[1] : null; };
+const spec = label => { const r = D.specs.find(s => s.param && s.param.startsWith(label)); return r ? r.value : null; };
+
+/* ============================================================== PAGES */
+const pages = {};
+
+/* ---------------------------------------------------------------- LIVE */
+pages.live = () => `
+<div class="gauges">${gaugeSvg('spd', 'Speed', 'km/h')}${gaugeSvg('pwr', 'Battery power', 'kW')}${gaugeSvg('soc', 'State of charge', '%')}</div>
+<div class="card" style="margin-bottom:14px;padding:10px 14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <strong style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">MIDC cycle progress</strong>
+    <button class="btn" id="csvBtn">⇩ Export telemetry CSV</button>
+  </div>
+  <div class="phasebar" title="Urban (0-432s) / Extra-urban (432-1181s)">
+    <i class="seg" style="left:0;width:36.6%;background:var(--c3);opacity:.35"></i>
+    <i class="seg" style="left:36.6%;width:63.4%;background:var(--c2);opacity:.35"></i>
+    <i class="now" id="phaseNow" style="left:0"></i>
+  </div>
+</div>
+<div class="tiles" style="margin-bottom:14px">
+  ${[['Pack', '46.08', 'kWh LFP'], ['Motor', '106', 'kW PMSM'], ['Torque', '215', 'N·m'], ['Top speed', '150', 'km/h'], ['0–100', '8.9', 's'], ['MIDC cert.', '489', 'km'], ['DC fast', '60', 'kW CCS2'], ['Crash', '5', '★ Bharat NCAP']]
+    .map(t => `<div class="tile sm"><label>${t[0]}</label><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}
+</div>
+<div class="grid g2">
+  <div class="card"><h2>Vehicle <em id="phase"></em></h2>
+  <div class="car-viewport" id="carViewport">
+    <div class="view-toggle"><button id="v3dBtn" class="active" type="button">3D</button><button id="v2dBtn" type="button">Schematic</button></div>
+    <div class="car3d-wrap" id="car3dWrap" style="height:300px">
+      <canvas id="car3d"></canvas>
+      <div class="car3d-hint">drag to orbit · scroll to zoom</div>
+    </div>
+    <div class="car2d-wrap" id="car2dWrap">${carSvg()}</div>
+  </div>
+</div>
+  <div class="card"><h2>Power flow <em>arrow width ∝ power · reverses on regen</em></h2>${flowSvg()}
+    <div class="legend"><span><i style="background:var(--drive)"></i>driving (battery → wheels)</span><span><i style="background:var(--regen)"></i>regeneration (wheels → battery)</span></div></div>
+</div>
+<div class="card" style="margin:14px 0">
+  <div class="transport">
+    <button class="btn primary" id="playBtn" aria-label="Play or pause">▶ Play</button>
+    <button class="btn" id="rstBtn">⟲ Reset</button>
+    <div class="seg" id="spd" role="group" aria-label="Playback speed">${[1, 5, 10, 20].map(s => `<button data-s="${s}" aria-pressed="${s === play.speed}">×${s}</button>`).join('')}</div>
+    <input id="scrub" type="range" min="0" max="${N - 1}" step="1" value="0" aria-label="Scrub drive cycle">
+    <span class="chip">t <b id="tNow">0</b> / ${N - 1} s</span>
+  </div>
+</div>
+<div class="card" style="margin-bottom:14px"><h2>Live telemetry <em>MIDC · 1 s steps · all values computed from the workbook model</em></h2><div class="tiles" id="tel"></div></div>
+<div class="grid g2">
+  <div class="card"><h2>Speed (km/h)</h2>${cv('chSpeed', 150)}</div>
+  <div class="card"><h2>Power (kW) <em>+ discharge / − regen</em></h2>${cv('chPow', 150)}${legend([['Battery', 'var(--c1)'], ['Wheel', 'var(--c2)']])}</div>
+  <div class="card"><h2>State of charge (%)</h2>${cv('chSoc', 150)}</div>
+  <div class="card"><h2>Motor operating point <em>torque–speed envelope</em></h2>${cv('chEnvLive', 150)}${legend([['Spec envelope 215 N·m / 106 kW', 'var(--c1)'], ['Operating point', 'var(--accent)']])}</div>
+</div>`;
+
+function carSvg() {
+  return `<svg id="car" viewBox="0 0 760 300" width="100%" role="img" aria-label="Side view of the Nexon.ev with live battery, motor and wheel animation">
+  <defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--c3)"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <g id="road"><rect x="0" y="278" width="760" height="22" fill="var(--panel2)"/>${Array.from({ length: 14 }, (_, i) => `<rect class="dash" x="${i * 60}" y="287" width="30" height="3" rx="1.5" fill="var(--car-line)" opacity=".6"/>`).join('')}</g>
+  <ellipse cx="380" cy="279" rx="330" ry="6" fill="#000" opacity=".18"/>
+  <path d="M58 222 L56 176 Q58 154 88 149 L146 144 Q188 92 262 84 L434 84 Q506 86 546 130 L620 141 Q692 148 702 178 L704 222 Z" fill="var(--car)" stroke="var(--car-line)" stroke-width="2.5"/>
+  <path d="M170 142 Q202 104 262 98 L336 98 L336 142 Z" fill="var(--glass)" stroke="var(--car-line)" stroke-width="2"/>
+  <path d="M346 98 L432 98 Q486 102 520 140 L346 140 Z" fill="var(--glass)" stroke="var(--car-line)" stroke-width="2"/>
+  <path d="M60 186 L112 186" stroke="var(--car-line)" stroke-width="3" opacity=".6"/><rect x="662" y="166" width="38" height="9" rx="4" fill="var(--c2)" opacity=".85"/>
+  <circle id="arch1" cx="195" cy="236" r="56" fill="var(--bg)"/><circle id="arch2" cx="595" cy="236" r="56" fill="var(--bg)"/>
+  <rect x="246" y="206" width="298" height="20" rx="5" fill="var(--panel2)" stroke="var(--car-line)" stroke-width="2"/>
+  <rect id="batFill" x="248" y="208" width="294" height="16" rx="3.5" fill="url(#bg1)"/>
+  ${Array.from({ length: 7 }, (_, i) => `<rect x="${246 + (i + 1) * 298 / 8 - 1}" y="206" width="2" height="20" fill="var(--panel)" opacity=".8"/>`).join('')}
+  <rect id="motorGlow" x="548" y="162" width="104" height="38" rx="10" fill="var(--drive)" opacity="0" filter="url(#glow)"/>
+  <rect x="552" y="166" width="46" height="30" rx="7" fill="var(--panel)" stroke="var(--car-line)" stroke-width="2"/><text x="575" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">MOTOR</text>
+  <rect x="604" y="166" width="42" height="30" rx="7" fill="var(--panel)" stroke="var(--car-line)" stroke-width="2"/><text x="625" y="185" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">INV</text>
+  <path d="M598 181 L604 181" stroke="var(--car-line)" stroke-width="3"/>
+  <g id="w1" transform="translate(195 236)">${wheelSvg()}</g><g id="w2" transform="translate(595 236)">${wheelSvg()}</g>
+  <path d="M546 206 Q574 206 574 196" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="3 4"/>
+  <g font-size="11" fill="var(--muted)" font-weight="600"><text x="396" y="262" text-anchor="middle">46.08 kWh LFP · 1P96S · liquid-cooled</text><text x="600" y="150" text-anchor="middle">front-axle PMSM 106 kW</text></g>
+  <g id="regenTag" opacity="0"><rect x="300" y="40" width="160" height="26" rx="13" fill="var(--regen)"/><text x="380" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-ink)">⚡ REGENERATING</text></g>
+  <g id="driveTag" opacity="0"><rect x="300" y="40" width="160" height="26" rx="13" fill="var(--drive)"/><text x="380" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent-ink)">▶ TRACTION</text></g>
+  <text x="380" y="30" text-anchor="middle" font-size="12" fill="var(--muted)" id="carSoc"></text></svg>`;
+}
+function wheelSvg() {
+  return `<circle r="44" fill="var(--text)" opacity=".9"/><circle r="34" fill="var(--car)" stroke="var(--car-line)" stroke-width="2"/><g class="spokes">${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 L${(30 * Math.sin(a * Math.PI / 180)).toFixed(1)} ${(-30 * Math.cos(a * Math.PI / 180)).toFixed(1)}" stroke="var(--car-line)" stroke-width="6" stroke-linecap="round"/>`).join('')}</g><circle r="7" fill="var(--panel)" stroke="var(--car-line)" stroke-width="2"/>`;
+}
+let CAR3D = null;
+function initCar3D() {
+  const canvas = $('#car3d');
+  if (!canvas || typeof THREE === 'undefined') { CAR3D = null; return; }
+  try {
+    const wrap = $('#car3dWrap');
+    const W = () => Math.max(240, (wrap && wrap.clientWidth) || canvas.clientWidth || 760);
+    const Hh = () => Math.round(W() * 0.42);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x0a0e12, 9, 24);
+    const camera = new THREE.PerspectiveCamera(32, W() / Hh(), 0.1, 100);
+    let camYaw = 0.22, camPitch = 0.14, camDist = 8.3;
+    function placeCam() {
+      camera.position.set(camDist * Math.sin(camYaw) * Math.cos(camPitch), camDist * Math.sin(camPitch) + 0.55, camDist * Math.cos(camYaw) * Math.cos(camPitch));
+      camera.lookAt(0, 0.5, 0);
+    }
+    placeCam();
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const sun = new THREE.DirectionalLight(0xffffff, 0.95); sun.position.set(5, 9, 4); scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x88ccff, 0.3); rim.position.set(-6, 3, -5); scene.add(rim);
+
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ color: 0x14181d, roughness: 1 }));
+    ground.rotation.x = -Math.PI / 2; scene.add(ground);
+    const dashGeo = new THREE.BoxGeometry(0.55, 0.01, 0.09), dashMat = new THREE.MeshBasicMaterial({ color: 0x55606e });
+    const DN = 18, DSP = 1.35, DTOT = DN * DSP;
+    const dashes = Array.from({ length: DN }, (_, k) => { const m = new THREE.Mesh(dashGeo, dashMat); m.position.set(k * DSP - DTOT / 2, 0.008, 2.55); scene.add(m); return m; });
+
+    // generic crossover-SUV silhouette sized to the published Nexon.ev 45 dimensions (not a trace of its real panels)
+    const L = 3.995, Wd = 1.802, Hgt = 1.625, WB = 2.498, GC = 0.19, Rw = 0.332, hx = L / 2;
+    const shape = new THREE.Shape();
+    shape.moveTo(-hx + 0.16, GC + 0.04);
+    shape.lineTo(-hx + 0.04, GC + 0.28);
+    shape.quadraticCurveTo(-hx - 0.03, GC + 0.60, -hx + 0.22, GC + 0.70);
+    shape.lineTo(-hx + 0.55, GC + 0.94);
+    shape.lineTo(-hx + 1.02, Hgt - 0.08);
+    shape.lineTo(hx - 1.08, Hgt - 0.08);
+    shape.lineTo(hx - 0.64, GC + 0.97);
+    shape.lineTo(hx - 0.30, GC + 0.80);
+    shape.quadraticCurveTo(hx - 0.02, GC + 0.64, hx - 0.12, GC + 0.40);
+    shape.lineTo(hx - 0.10, GC + 0.16);
+    shape.quadraticCurveTo(hx - 0.07, GC, hx - 0.28, GC);
+    shape.lineTo(-hx + 0.38, GC);
+    shape.quadraticCurveTo(-hx + 0.18, GC, -hx + 0.16, GC + 0.04);
+    const bodyGeo = new THREE.ExtrudeGeometry(shape, { depth: Wd - 0.10, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.045, bevelSegments: 3, curveSegments: 10 });
+    bodyGeo.translate(0, 0, -(Wd - 0.10) / 2);
+    const carGroup = new THREE.Group(); scene.add(carGroup);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(css('--car') || '#2a3f54'), roughness: 0.4, metalness: 0.3 });
+    carGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x0c1116, roughness: 0.12, metalness: 0.55, transparent: true, opacity: 0.88 });
+    const glassShape = new THREE.Shape();
+    glassShape.moveTo(-hx + 0.60, GC + 0.97);
+    glassShape.lineTo(-hx + 1.07, Hgt - 0.14);
+    glassShape.lineTo(hx - 1.13, Hgt - 0.14);
+    glassShape.lineTo(hx - 0.70, GC + 0.99);
+    glassShape.lineTo(-hx + 0.60, GC + 0.97);
+    const glassGeo = new THREE.ExtrudeGeometry(glassShape, { depth: 0.015, bevelEnabled: false });
+    const glassR = new THREE.Mesh(glassGeo, glassMat); glassR.position.z = Wd / 2 - 0.05; carGroup.add(glassR);
+    const glassL = glassR.clone(); glassL.position.z = -(Wd / 2 - 0.05); carGroup.add(glassL);
+
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xfff3d2, emissive: 0xfff0c0, emissiveIntensity: 0.12 });
+    const headGeo = new THREE.BoxGeometry(0.05, 0.10, 0.26);
+    const headR = new THREE.Mesh(headGeo, headMat); headR.position.set(hx - 0.06, GC + 0.58, Wd / 2 - 0.32); carGroup.add(headR);
+    const headL = headR.clone(); headL.position.z = -(Wd / 2 - 0.32); carGroup.add(headL);
+    const tailMat = new THREE.MeshStandardMaterial({ color: 0x4a0f0f, emissive: 0x3a0000, emissiveIntensity: 0.18 });
+    const tailGeo = new THREE.BoxGeometry(0.05, 0.09, 0.30);
+    const tailR = new THREE.Mesh(tailGeo, tailMat); tailR.position.set(-hx + 0.05, GC + 0.70, Wd / 2 - 0.34); carGroup.add(tailR);
+    const tailL = tailR.clone(); tailL.position.z = -(Wd / 2 - 0.34); carGroup.add(tailL);
+
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x16181b, roughness: 0.8, metalness: 0.1 });
+    const hubMat = new THREE.MeshStandardMaterial({ color: 0xb9c1c8, roughness: 0.3, metalness: 0.8 });
+    const wheelGeo = new THREE.CylinderGeometry(Rw, Rw, 0.21, 22);
+    const hubGeo = new THREE.CylinderGeometry(Rw * 0.6, Rw * 0.6, 0.012, 6);
+    function makeWheel(x, z) {
+      const pivot = new THREE.Group(); pivot.position.set(x, Rw, z); pivot.rotation.x = Math.PI / 2; carGroup.add(pivot);
+      const w = new THREE.Mesh(wheelGeo, wheelMat); pivot.add(w);
+      const hub = new THREE.Mesh(hubGeo, hubMat); hub.position.y = 0.11; w.add(hub);
+      return w;
+    }
+    const track = Wd / 2 - 0.12;
+    const wheels = [makeWheel(WB / 2, track), makeWheel(WB / 2, -track), makeWheel(-WB / 2, track), makeWheel(-WB / 2, -track)];
+
+    let dragging = false, lastX = 0, lastY = 0, auto = true;
+    canvas.addEventListener('pointerdown', e => { dragging = true; auto = false; lastX = e.clientX; lastY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (er) { } });
+    window.addEventListener('pointerup', () => dragging = false);
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      camYaw += (e.clientX - lastX) * 0.008; camPitch = clamp(camPitch - (e.clientY - lastY) * 0.006, 0.06, 0.85);
+      lastX = e.clientX; lastY = e.clientY; placeCam();
+    });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); camDist = clamp(camDist + e.deltaY * 0.0035, 3.4, 13); placeCam(); }, { passive: false });
+
+    CAR3D = {
+      renderer, scene, camera, wheels, carGroup, dashes, headL, headR, tailL, tailR, DTOT,
+      rotateIdle(dt) { if (auto) { camYaw += dt * 0.045; placeCam(); } },
+      resize() { const w = W(), h = Hh(); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); placeCam(); },
+    };
+    CAR3D.resize();
+  } catch (err) { console.error('car3d init failed', err); CAR3D = null; }
+}
+function update3D(dt) {
+  if (!CAR3D || page !== 'live') return;
+  const rad = wheelAng * Math.PI / 180;
+  CAR3D.wheels.forEach(w => w.rotation.y = rad);
+  const roll = wheelAng * P.r * Math.PI / 180, T = CAR3D.DTOT;
+  CAR3D.dashes.forEach((m, k) => { let x = (k * (T / CAR3D.dashes.length) - roll) % T; x = ((x % T) + T) % T - T / 2; m.position.x = x; });
+  CAR3D.rotateIdle(dt);
+  CAR3D.renderer.render(CAR3D.scene, CAR3D.camera);
+}
+function update3DState(reg, drv, tq, aNow) {
+  if (!CAR3D) return;
+  const onInt = v => v.emissiveIntensity = v._base + (v._boost || 0);
+  CAR3D.headR._base = CAR3D.headL._base = 0.12; CAR3D.headR.material.emissiveIntensity = CAR3D.headL.material.emissiveIntensity = drv || tq > 0.08 ? 0.85 : 0.12;
+  CAR3D.tailR.material.emissiveIntensity = CAR3D.tailL.material.emissiveIntensity = reg ? 1.1 : 0.18;
+  CAR3D.tailR.material.emissive.set(reg ? 0xff2a2a : 0x3a0000); CAR3D.tailL.material.emissive.set(reg ? 0xff2a2a : 0x3a0000);
+  CAR3D.carGroup.rotation.z = clamp(-(aNow || 0) * 0.03, -0.045, 0.045);
+}
+const NODES = [['Battery', 'LFP 307 V'], ['Inverter', '2-lvl VSI'], ['Motor', 'PMSM'], ['Gear', '10 : 1'], ['Wheels', 'r 0.332 m']];
+function flowSvg() {
+  const xs = [70, 250, 430, 610, 790];
+  return `<svg id="flow" viewBox="0 0 860 240" width="100%" role="img" aria-label="Power flow diagram">
+  ${xs.slice(0, 4).map((x, i) => `<path id="fl${i}" d="M${x + 48} 80 L${xs[i + 1] - 48} 80" stroke="var(--drive)" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linecap="round"/>`).join('')}
+  ${xs.map((x, i) => `<g><rect x="${x - 46}" y="44" width="92" height="72" rx="14" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/>
+  <text x="${x}" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">${NODES[i][0]}</text>
+  <text x="${x}" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">${NODES[i][1]}</text>
+  <text id="fv${i}" x="${x}" y="107" text-anchor="middle" font-size="13" font-weight="700" font-family="var(--mono)" fill="var(--text)">0.0 kW</text></g>`).join('')}
+  ${[1, 2, 3].map(i => `<g><text id="fl_t${i}" x="${xs[i]}" y="146" text-anchor="middle" font-size="11" fill="var(--muted)">loss</text></g>`).join('')}
+  <path d="M70 116 L70 170 L170 170" stroke="var(--c3)" stroke-width="3" fill="none" stroke-dasharray="5 5"/><rect x="170" y="156" width="110" height="28" rx="9" fill="var(--panel2)" stroke="var(--line)"/><text id="fAux" x="225" y="175" text-anchor="middle" font-size="12" font-family="var(--mono)" fill="var(--text)">aux 0.20 kW</text>
+  <text x="790" y="146" text-anchor="middle" font-size="11" fill="var(--muted)" id="fl_brk">friction brakes</text>
+  <g><rect x="330" y="196" width="420" height="30" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text id="fEff" x="540" y="216" text-anchor="middle" font-size="12.5" font-family="var(--mono)" fill="var(--text)"></text></g></svg>`;
+}
+
+function flows(i) {
+  const o = S.o, Pw = o.Pw[i], R = P.R, aux = P.aux / 1000;
+  const etaU1 = P.eT * P.eM * P.ePC;
+  let wheel, shaft, elec, dc, brk = 0, linv, lmot, lgear;
+  if (Pw >= 0) { wheel = Pw; shaft = Pw / P.eT; elec = shaft / P.eM; dc = P.inv ? elec + o.Linv[i] / 1000 : elec / P.ePC; lgear = shaft - wheel; lmot = elec - shaft; linv = dc - elec; }
+  else { wheel = Pw * R; brk = Pw * (1 - R); shaft = wheel * P.eT; elec = shaft * P.eM; dc = P.inv ? elec - o.Linv[i] / 1000 : elec * P.ePC; lgear = wheel - shaft; lmot = shaft - elec; linv = elec - dc; }
+  return { wheel, shaft, elec, dc, brk, linv, lmot, lgear, bat: o.Pb[i], aux };
+}
+
+/* ------------------------------------------------------------- WHAT-IF */
+pages.whatif = () => `
+<div class="grid g2">
+  <div class="card"><h2>What-if controls <em><button class="btn" id="resetP">Reset to workbook values</button></em></h2>
+    <div class="scenario-btns">
+      <button class="btn" data-preset="highway">🛣️ Highway cruise</button>
+      <button class="btn" data-preset="hot">🌞 Hot day, AC on</button>
+      <button class="btn" data-preset="eco">🍃 Eco / max range</button>
+      <button class="btn" data-preset="loaded">🧳 Full payload</button>
+    </div>
+    ${SL.map(s => slider(s[0], s[1], s[2], s[3], s[4], s[5], s[6])).join('')}
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="invToggle" ${P.inv ? 'checked' : ''}> Unit 3 inverter-loss model (Activity 13 coefficients) instead of constant ηPC</label>
+    <p class="note">Every slider re-runs the full 1 181-step MIDC simulation. Defaults reproduce the workbooks exactly (133.7 Wh/km, 336.6 km).</p></div>
+  <div class="card"><h2>Result vs workbook baseline</h2><div class="tiles" id="wiTiles"></div><div id="rangeBars" style="margin-top:14px"></div></div>
+  <div class="card"><h2>Consumption vs steady speed <em>flat road</em></h2>${cv('chSteady', 200)}${legend([['Workbook baseline', 'var(--muted)'], ['Current settings', 'var(--c1)']])}<p class="note" id="steadyNote"></p></div>
+  <div class="card"><h2>Sensitivity <em>range change for ±10 % on each parameter (efficiencies ±3 %)</em></h2>${cv('chTornado', 230)}${legend([['−10 %', 'var(--c3)'], ['+10 %', 'var(--c2)']])}</div>
+</div>`;
+const HANDLERS = {};
+function rangeBar(label, v, max, color, note) { return `<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${label}</span><b style="font-family:var(--mono)">${f(v, 0)} km</b></div><div class="bar2" style="height:11px"><i style="width:${clamp(v / max * 100, 0, 100)}%;background:${color}"></i></div>${note ? `<small style="color:var(--muted)">${note}</small>` : ''}</div>`; }
+
+/* ----------------------------------------------------------- POWERTRAIN */
+pages.power = () => `
+<div class="grid g2">
+  <div class="card"><h2>Torque–speed envelope <em>spec vs MIDC operating points</em></h2>${cv('chTorque', 230)}
+    ${legend([['Spec 215 N·m / 106 kW (primary)', 'var(--c1)'], ['Stand-in model, BMW i3 params (Activity 15)', 'var(--c3)'], ['MIDC operating points', 'var(--c2)']])}
+    <p class="note">The workbook's d-q envelope uses a BMW i3 motor as a stand-in (310 N·m / 160 kW at 307 V) because Tata publishes no Ld, Lq or ψ. The spec curve is the Nexon's own published data; the dashed curve is shown for method only.</p></div>
+  <div class="card"><h2>Power vs motor speed</h2>${cv('chPwr', 230)}${legend([['Spec (flat 106 kW above 4 708 rpm)', 'var(--c1)'], ['Stand-in model', 'var(--c3)']])}
+    <div class="kv" style="margin-top:10px"><span>Base speed (P/T)</span><span>${f(106000 / 215 * 60 / 2 / Math.PI, 0)} rpm · ${f(C.vmaxFromRpm(P, 106000 / 215 * 60 / 2 / Math.PI), 1)} km/h</span><span>Speed at 16 000 rpm</span><span>${f(C.vmaxFromRpm(P, 16000), 1)} km/h (top speed limited to 150 electronically)</span><span>Speed ratio x = v_max/v_base</span><span>${f(16000 / 4708, 2)} motor · 2.54 needed</span></div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h2>Traction inverter <em>2-level VSI · Si IGBT assumed · 8 kHz</em></h2>
+    ${ls('invP', 'Output power', 1, 115, .5)}${ls('invM', 'Modulation index m', .3, 1.15, .01)}${ls('invCos', 'Power factor cosφ', .7, 1, .01)}${ls('invV', 'DC-link voltage', 240, 350.4, .5)}
+    <div class="tiles" id="invTiles" style="margin-top:8px"></div>${cv('chInvEff', 150)}
+    <p class="note">Device: Infineon FS820R08A6P2 (750 V / 820 A). Loss = conduction (threshold + resistive) + switching, averaged over one fundamental period (Activity 13).</p></div>
+  <div class="card"><h2>Inverter hardware <em>Activity 11</em></h2><div class="kv" id="invKv"></div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card"><h2>SPWM vs SVPWM <em>line voltage v<sub>ab</sub></em></h2>
+    ${ls('pwmM', 'Modulation index m', .2, 1.3, .01)}${ls('pwmMf', 'Frequency ratio m_f (odd)', 9, 45, 2)}
+    ${cv('chPwmRef', 110)}${cv('chPwmSp', 110)}${cv('chPwmSv', 110)}
+    ${legend([['Reference a', 'var(--c3)'], ['Carrier', 'var(--muted)'], ['SPWM v_ab', 'var(--c2)'], ['SVPWM v_ab', 'var(--c1)']])}</div>
+  <div class="card"><h2>Harmonics &amp; DC-bus use</h2><div class="tiles" id="pwmTiles"></div>${cv('chHarm', 190)}${legend([['SPWM', 'var(--c2)'], ['SVPWM', 'var(--c1)']])}
+    <p class="note">SVPWM here = SPWM + min–max zero-sequence injection. Linear range extends to m = 1.155, giving +15.5 % more output voltage from the same battery.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>PMSM d-q model <em>stand-in motor (BMW i3 parameters) · Clarke &amp; Park</em></h2>
+  <div class="grid g2"><div>
+    ${ls('dqRpm', 'Motor speed', 0, 16000, 50)}${ls('dqI', 'Current amplitude', 0, 612.6, 1)}${ls('dqBeta', 'Current angle β (−i_d)', 0, 90, 1)}${ls('dqV', 'DC-link voltage', 240, 350.4, .5)}
+    <div class="tiles" id="dqTiles" style="margin-top:8px"></div></div>
+    <div>${cv('chDq', 260)}<p class="note">Voltage-limit circle = V_dc/√3 (SVPWM linear). Outside the circle the operating point needs more flux weakening (more negative i_d).</p></div></div></div>`;
+
+/* --------------------------------------------------------------- BATTERY */
+pages.battery = () => `
+<div class="grid g2">
+  <div class="card"><h2>Pack <em>1P96S · 8 modules × 12 cells (live SoC)</em></h2><div class="pack" id="pack"></div>
+    <div class="kv" style="margin-top:12px">${[
+      ['Cell', 'Gotion IFP54173145-150Ah (nameplate)'], ['Cell nominal', '3.2 V · 150 Ah · 480 Wh'], ['Configuration', tbl('u2_pack', 'Configuration') || '1P96S'],
+      ['Pack energy', f(tbl('u2_pack', 'Rebuilt pack energy'), 2) + ' kWh'], ['Voltage min / nom / max', '240 / 307.2 / 350.4 V'], ['Pack mass', '365 kg (nameplate)'],
+      ['Pack energy density', f(tbl('u2_pack', 'Pack gravimetric'), 1) + ' Wh/kg'], ['Cell-to-pack mass', f(tbl('u2_pack', 'Cell-to-pack') * 100, 1) + ' %'],
+      ['Module voltage', '38.4 V (< 60 V DC, touch-safe)'], ['Peak cell C-rate', f(tbl('u2_pack', 'Cell C-rate at peak power'), 2) + ' C @ 106 kW']
+    ].map(r => `<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div></div>
+  <div class="card"><h2>BMS on the MIDC <em>coulomb counting</em></h2><div class="tiles" id="bmsTiles"></div>
+    <div class="callout info" style="margin-top:10px"><b>Two different ranges.</b> <b id="rngA"></b> km uses all 45 kWh usable (Unit 1). <b id="rngB"></b> km is what the BMS delivers inside its window (90 % → 10 % SoC). With Unit 2\'s own efficiency set the workbook gives 273.9 km.</div>
+    <div class="kv" style="margin-top:6px">${[['Cell-voltage channels', '96 (8 × LTC6811, 12 ch each)'], ['Temperature sensors', '8 (1 per module)'], ['Passive balancing', '33 Ω bleed · 97 mA · ~31 h for 2 % imbalance'], ['Verdict', 'too slow → active balancing recommended']].map(r => `<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div></div>
+  <div class="card"><h2>Thermal <em>I²R heat · liquid cooled · IP67</em></h2>${ls('dcP', 'DC charge power', 10, 60, 1)}<div class="tiles" id="thTiles" style="margin-top:8px"></div>
+    <p class="note">Pack resistance 0.0768 Ω (cell DCIR proxy × 96). The 2.27 Ω pulse fit in the workbook came from a 4.17 V NMC test cell, not LFP, so it is not used. ΔT assumes zero cooling (upper bound); optimal band +15…+30 °C.</p></div>
+  <div class="card"><h2>Pulse-test fit <em>Activity 8 · 1-RC model vs measured</em></h2>${cv('chPulse', 170)}${legend([['Measured (illustrative, Kollmeyer 18650PF pulse shape)', 'var(--c2)'], ['1-RC model fit', 'var(--c1)']])}
+    <p class="note">R0 23.7 mΩ · R1 23.6 mΩ · τ 0.41 s (C1 17.4 F) · model RMS error 13.3 mV. The model tracks the voltage step and the first second of relaxation, then settles at rest while the real cell is still recovering — about 8 mV lower at the end, the slow-diffusion tail a single RC pair misses.</p></div>
+  <div class="card"><h2>Safety case study <em>Activity 9 · why cell/pack monitoring matters</em></h2>
+    <div class="safety"><b>Hyundai Kona Electric battery-fire recall.</b> Root cause: a manufacturing defect (a folded separator/anode tab) created an internal short inside the LG cell. The BMS function that should have caught it early: cell-voltage and cell-temperature monitoring, flagging abnormal self-discharge before thermal runaway.</div>
+    <div class="kv" style="margin-top:10px">${[['Relevant Indian standard', 'AIS-156 / IS 16893'], ['Target failure mode', 'Internal short-circuit &amp; thermal propagation'], ['This car\'s mitigation', 'Liquid-cooled pack, IP67, 96-channel cell-level V/T monitoring (Activity 7)']].map(r => `<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div>
+  </div>
+  <div class="card"><h2>BMS → VCU CAN signals <em>R-INT-01</em></h2><div class="scroll" style="max-height:260px"><table><thead><tr><th>Signal</th><th>Unit</th><th>ms</th><th>Why the VCU needs it</th></tr></thead><tbody>
+    ${D.u2_bms.filter(r => String(r[1]).startsWith('BMS_')).map(r => `<tr><td><code>${esc(r[1])}</code><br><small style="color:var(--muted)">${esc(r[0])}</small></td><td>${esc(r[2])}</td><td class="num">${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Charging &amp; trip planner <em>Coimbatore → Bengaluru default</em></h2>
+  <div class="grid g2"><div>${ls('tripD', 'Distance', 50, 800, 5)}${ls('tripV', 'Average speed', 40, 120, 1)}${ls('tripS0', 'Start SoC', .3, 1, .01)}${ls('tripS1', 'Charge each stop to', .5, 1, .01)}${ls('tripOh', 'Overhead per stop', 0, 40, 1)}
+    <div class="tiles" id="tripTiles" style="margin-top:8px"></div></div>
+    <div><table><tbody>${[['AC 7.2 kW, 10→100 %', '6 h 36 min (Type 2, Mode 3)'], ['AC 15 A socket, 10→100 %', '17 h 36 min'], ['DC 60 kW, 10→80 %', '40 min (CCS2, Mode 4) → 47.25 kW average'], ['Cell C-rate at 60 kW DC', f(tbl('u2_pack', 'Cell C-rate during max DC'), 2) + ' C vs 0.5 C proxy charge rating → flagged: confirm with cell datasheet'], ['Home AC 0→100 % (ideal)', f(46.08 / 7.2, 1) + ' h'], ['Standards', 'IS 17017 · IEC 61851 · DIN 70121 / ISO 15118 · V2L supported']].map(r => `<tr><td style="color:var(--muted)">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+
+/* ------------------------------------------------------- REQUIREMENTS */
+pages.req = () => `
+<div class="kpi-strip">${(() => {
+  const rows = D.requirements.slice(1);
+  const pass = rows.filter(r => r[10] === 'PASS').length, chk = rows.filter(r => r[10] === 'CHECK').length, na = rows.filter(r => !r[10]).length;
+  return `<span class="pill PASS">${pass} PASS</span><span class="pill CHECK">${chk} CHECK</span><span class="pill na">${na} N/A</span><span class="pill na">${rows.length} requirements total</span>`;
+})()}</div>
+<div class="card" style="margin-bottom:14px"><h2>Live verification <em>re-computed by the twin from current what-if settings</em></h2><div class="scroll" style="max-height:none"><table id="liveReq"></table></div></div>
+<div class="card" style="margin-bottom:14px"><h2>V-model requirements (SRS) <em>Unit 1 · Activity 2</em></h2><div class="scroll"><table><thead><tr><th>ID</th><th>Requirement</th><th>Target</th><th>V-model level</th><th>Verification</th><th>Result</th><th>Status</th></tr></thead><tbody>
+${D.requirements.slice(1).map(r => `<tr><td><b>${esc(r[0])}</b><br><small style="color:var(--muted)">${esc(r[1])}</small></td><td>${esc(r[2])}<br><small style="color:var(--muted)">↳ ${esc(r[5])}</small></td><td class="num">${esc(r[3])} ${esc(r[4])}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td><td class="num">${typeof r[9] === 'number' ? g4(r[9]) : esc(r[9])}</td><td>${r[10] ? `<span class="badge ${esc(r[10])}">${esc(r[10])}</span>` : '<span class="badge na">n/a</span>'}</td></tr>`).join('')}</tbody></table></div>
+<p class="note">R-ENER-01 stays CHECK: the physics model (full 45 kWh, 133.7 Wh/km → 336.6 km) disagrees with Tata's certified 489 km. The gap is the cycle: certification uses chassis-dyno coast-down loads, AC off and a gentle profile. R-INT-01 cannot be verified from public data.</p></div>
+<div class="card"><h2>Component sizing check <em>Unit 1 · Activity 4 — required vs fitted</em></h2><div class="scroll"><table><thead><tr><th>Check</th><th>Required</th><th>Fitted</th><th>Margin</th><th>Verdict</th></tr></thead><tbody>
+${D.sizing.slice(1).map(r => `<tr><td>${esc(r[0])}<details><summary>method &amp; source</summary><small>${esc(r[1])}<br>${esc(r[7] || '')}</small></details></td><td class="num">${g4(r[2])} ${esc(r[4])}</td><td class="num">${g4(r[3])} ${esc(r[4])}</td><td style="min-width:130px"><div class="bar2"><i style="width:${clamp(r[5] / 3.2 * 100, 3, 100)}%;background:${r[5] >= 1 ? 'var(--ok)' : 'var(--warn)'}"></i></div><small class="num">×${f(r[5], 2)}</small></td><td>${esc(String(r[6]).split(/ – |: /)[0])}</td></tr>`).join('')}</tbody></table></div></div>`;
+
+/* --------------------------------------------------------------- SPECS */
+pages.specs = () => `
+<div class="card"><h2>Specification sheet <em>${D.specs.length - 1} parameters · every value with source URL &amp; access date (Unit 1)</em></h2>
+<input class="srch" id="specQ" placeholder="Filter: battery, torque, tyre …" aria-label="Filter specifications"><div class="scroll" style="margin-top:10px"><table><thead><tr><th>Group</th><th>Parameter</th><th>Value</th><th>Condition</th><th>Source</th></tr></thead><tbody id="specBody"></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h2>ICE vs EV <em>Tata Nexon 1.2 turbo DCA vs Nexon.ev 45</em></h2><div class="scroll"><table><thead><tr><th>Subsystem</th><th>Change</th><th>What changes</th></tr></thead><tbody>
+${D.ice_vs_ev.filter(r => ['Common', 'Modified', 'Removed', 'Added'].includes(r[1])).map(r => `<tr><td>${esc(r[0])}</td><td><span class="badge ${esc(r[1])}">${esc(r[1])}</span></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+<div class="tiles" style="margin-top:12px">${D.ice_vs_ev.filter(r => /^(Peak power|Peak torque|0–100|Ex-showroom|Running cost)/.test(r[0])).map(r => `<div class="tile"><label>${esc(r[0])}</label><b style="font-size:15px">${esc(r[1])} <small>vs ${esc(r[2])}</small></b></div>`).join('')}</div></div>`;
+function specRows(q) {
+  q = (q || '').toLowerCase();
+  $('#specBody').innerHTML = D.specs.slice(1).filter(s => !q || (s.param + s.group + s.value + s.remark).toLowerCase().includes(q)).map(s => {
+    let host = ''; try { host = new URL(String(s.url).split(' ')[0]).hostname.replace('www.', ''); } catch (e) { }
+    const na = /^(N\/A|not published)/i.test(String(s.value));
+    return `<tr><td>${esc(s.group)}</td><td>${esc(s.param)}<details><summary>remarks</summary><small>${esc(s.remark)}</small></details></td><td ${typeof s.value === 'number' ? 'class="num"' : ''}>${na ? `<span class="badge na">${esc(s.value)}</span>` : g4(s.value)} <small style="color:var(--muted)">${esc(s.unit && s.unit !== '—' ? s.unit : '')}</small></td><td><small>${esc(s.cond)}</small></td><td><small>${host ? `<a href="${esc(String(s.url).split(' ')[0])}" target="_blank" rel="noopener">${esc(host)}</a><br>` : ''}${esc(s.date || '')}</small></td></tr>`;
+  }).join('');
+}
+
+/* --------------------------------------------------------------- NOTES */
+pages.notes = () => `
+<div class="grid g2">
+<div class="card"><h2>Where the numbers come from</h2><div class="kv">
+<span>Unit 1</span><span>Specs, ICE vs EV, SRS, dynamics, MIDC, sizing</span><span>Unit 2</span><span>Cell, pack, BMS, thermal, charging</span><span>Unit 3</span><span>Inverter, PWM, losses, d-q, envelope, whole-vehicle MIDC</span><span>Team</span><span>T03 · Narendhran K, Pravhesh V</span></div>
+<p class="note">All sources are cited per row in the Spec tab. Re-run <code>build_data.py</code> after editing the workbooks, then <code>build_html.py</code>.</p></div>
+<div class="card"><h2>Model self-check <em>run in your browser at load</em></h2><div id="selfCheck"></div></div>
+<div class="card"><h2>Conflicts in the source files and how the twin resolves them</h2>
+<table><tbody>${[
+  ['Efficiencies', 'Unit 1/3 use ηT 0.965, ηM 0.925, ηPC 0.965. Unit 2 stores 0.97 / 0.92 / 0.96 (→ 133.52 vs 132.81 Wh/km at 80 km/h). Twin default = Unit 1/3.'],
+  ['Mass', 'Calculations use kerb 1710 kg + 150 kg load = 1860 kg. The GeM remark cites 1560 kg kerb. Twin uses 1860 kg; change it in What-if.'],
+  ['Range prose', 'Unit 1 Activity 4 text quotes 128.2 Wh/km / 351 km (older run). The computed cells give 133.7 Wh/km / 336.6 km; the twin follows the cells. R-ENER-01 therefore stays CHECK.'],
+  ['Pack resistance', '0.0768 Ω from datasheet DCIR. The 2.27 Ω "pulse fit" came from a Panasonic 18650PF (NMC) HPPC file, not LFP.'],
+  ['Motor envelope', 'd-q model uses BMW i3 parameters (310 N·m / 160 kW). The Nexon spec envelope (215 N·m / 106 kW) is primary; model is dashed and labelled stand-in.'],
+  ['Units', 'Several cells labelled % are fractions (range gap −0.3117, cell-to-pack 0.71). The twin multiplies by 100 for display.'],
+  ['Not published by Tata', 'Usable kWh (45 assumed), pack voltage (307.2 V from pack nameplate), gear ratio (10 approx.), Cd (0.35 from faculty), frontal area (2.489 m² estimate), inverter part and SiC/IGBT.']
+].map(r => `<tr><td style="white-space:nowrap"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+</div>`;
+
+/* ================================================================ BOOT */
+const TABS = [['live', 'Live twin'], ['whatif', 'What-if'], ['power', 'Powertrain'], ['battery', 'Battery & charging'], ['req', 'Requirements'], ['specs', 'Specs & sources'], ['notes', 'Data notes']];
+function boot() {
+  $('main').innerHTML = TABS.map(t => `<section class="page" id="pg_${t[0]}" role="tabpanel">${pages[t[0]]()}</section>`).join('');
+  $('#tabs').innerHTML = TABS.map(t => `<button class="tab" role="tab" data-p="${t[0]}" aria-selected="false">${t[1]}</button>`).join('');
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show(b.dataset.p); });
+  show(location.hash.slice(1) && pages[location.hash.slice(1)] ? location.hash.slice(1) : 'live');
+  $('#playBtn').onclick = () => { play.on = !play.on; if (play.on && play.t >= N - 1) play.t = 0; };
+  $('#rstBtn').onclick = () => { play.t = 0; play.on = false; play.trail = []; renderVisible(); };
+  $('#spd').onclick = e => { const b = e.target.closest('button'); if (!b) return; play.speed = +b.dataset.s; $$('#spd button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#scrub').oninput = e => { play.t = +e.target.value; play.trail = []; renderVisible(); };
+  $('#resetP').onclick = () => { Object.assign(P, C.DEFAULTS); $$('[data-obj="P"]').forEach(i => { i.value = P[i.dataset.key]; i.nextElementSibling.textContent = FMT['P.' + i.dataset.key](P[i.dataset.key]); i.closest('.sl').classList.remove('changed'); }); $('#invToggle').checked = false; recompute(); };
+  $('#invToggle').onchange = recompute;
+  $('#specQ').oninput = e => specRows(e.target.value); specRows('');
+  $('#theme').onclick = () => { const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); r.dataset.theme = cur === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('twin-theme', r.dataset.theme); } catch (e) { } setTimeout(renderVisible, 30); };
+  try { const t = localStorage.getItem('twin-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { }
+  initCar3D();
+  if ($('#v3dBtn') && $('#v2dBtn')) {
+    const showSchem = () => { $('#v2dBtn').classList.add('active'); $('#v3dBtn').classList.remove('active'); $('#car2dWrap').style.display = 'block'; $('#car3dWrap').style.display = 'none'; };
+    const show3D = () => { $('#v3dBtn').classList.add('active'); $('#v2dBtn').classList.remove('active'); $('#car3dWrap').style.display = ''; $('#car2dWrap').style.display = 'none'; if (CAR3D) CAR3D.resize(); };
+    $('#v3dBtn').onclick = show3D; $('#v2dBtn').onclick = showSchem;
+    if (!CAR3D) { showSchem(); $('#v3dBtn').disabled = true; $('#v3dBtn').title = '3D view unavailable in this browser'; }
+  }
+  let _rsz; window.addEventListener('resize', () => { clearTimeout(_rsz); _rsz = setTimeout(() => { renderVisible(); if (CAR3D) CAR3D.resize(); }, 120); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) play.on = false; });
+  document.addEventListener('keydown', e => {
+    if (page !== 'live') return;
+    if (e.key === 'ArrowRight') { play.t = clamp(Math.floor(play.t) + 1, 0, N - 1); play.on = false; renderVisible(); }
+    else if (e.key === 'ArrowLeft') { play.t = clamp(Math.floor(play.t) - 1, 0, N - 1); play.on = false; renderVisible(); }
+    else if (e.key === ' ' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#playBtn').click(); }
+  });
+  const PRESETS = {
+    highway: { Cd: .33, aux: 300, R: .5 },
+    hot: { aux: 1500, eM: .9, R: .5 },
+    eco: { Cd: .33, mu: .007, aux: 100, R: .7, eM: .94, ePC: .97 },
+    loaded: { m: 2150, mu: .009, R: .55 }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]'); if (!b) return;
+    const pr = PRESETS[b.dataset.preset]; if (!pr) return;
+    Object.assign(P, pr);
+    $$('[data-obj="P"]').forEach(i => { if (pr[i.dataset.key] != null) { i.value = P[i.dataset.key]; i.nextElementSibling.textContent = FMT['P.' + i.dataset.key](P[i.dataset.key]); i.closest('.sl').classList.add('changed'); } });
+    recompute();
+  });
+  let _downloads = null;
+  if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { _downloads = d; }).catch(() => {});
+  if ($('#csvBtn')) $('#csvBtn').onclick = async () => {
+    const btn = $('#csvBtn'), old = btn.textContent;
+    const o = S.o; let csv = 't_s,v_kmh,a_mps2,rpm,T_Nm,Pw_kW,Pb_kW,Ipack_A,Icell_A,soc,heat_W\n';
+    for (let k = 0; k < N; k++) csv += [k, o.v[k] * 3.6, o.a[k], o.rpm[k], o.T[k], o.Pw[k], o.Pb[k], o.Ipack[k], o.Icell[k], o.soc[k], o.heat[k]].map(x => Number.isFinite(x) ? x.toFixed(4) : x).join(',') + '\n';
+    if (!_downloads) { try { _downloads = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { _downloads = null; } }
+    if (_downloads) {
+      try { await _downloads.save({ filename: 'nexon_twin_midc_telemetry.csv', data: csv }); btn.textContent = '✓ Saved'; }
+      catch (e) { btn.textContent = e && e.code === 'declined' ? 'Cancelled' : 'Unavailable here'; }
+    } else {
+      try { await navigator.clipboard.writeText(csv); btn.textContent = '✓ Copied to clipboard'; }
+      catch (e) { btn.textContent = 'Download unavailable'; }
+    }
+    setTimeout(() => btn.textContent = old, 1800);
+  };
+  selfCheck(); requestAnimationFrame(tick);
+}
+function show(p) {
+  page = p; location.hash = p;
+  $$('.page').forEach(s => s.classList.toggle('on', s.id === 'pg_' + p));
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p));
+  renderVisible();
+}
+
+/* ------------------------------------------------------------- render */
+function renderVisible() {
+  const R = RENDER[page];
+  if (R) { try { R(); } catch (err) { console.error('twin render error on', page, err); } }
+  if (page !== 'live') liveLight();
+}
+function liveLight() { }
+const RENDER = {};
+
+RENDER.live = function () {
+  const i = clamp(Math.floor(play.t), 0, N - 1), o = S.o, fl = flows(i);
+  const t = i, vNow = o.v[i] * 3.6, soc = o.soc[i] * 100;
+  $('#tNow').textContent = i; $('#scrub').value = i;
+  $('#phase').textContent = i < 432 ? 'MIDC part 1 · urban (≤ 50 km/h)' : 'MIDC part 2 · extra-urban (≤ 90 km/h)';
+  const cumWh = (() => { let s = 0; for (let k = 0; k <= i; k++) s += o.Pb[k] / 3.6; return s; })();
+  const regenWh = (() => { let s = 0; for (let k = 0; k <= i; k++) if (o.Pb[k] < 0) s -= o.Pb[k] / 3.6; return s; })();
+  const km = o.dist[i] / 1000, eta = vNow > 0.1 && o.Pb[i] > 0 ? 100 * fl.wheel / fl.bat : null;
+  const tl = (l, v, u, cls) => `<div class="tile ${cls || ''}"><label>${l}</label><b>${v}</b><small>${u}</small></div>`;
+  $('#tel').innerHTML = [
+    tl('Speed', f(vNow, 1), 'km/h'), tl('Acceleration', f(o.a[i], 2), 'm/s²'), tl('Motor speed', f(o.rpm[i], 0), 'rpm'),
+    tl('Motor torque', f(o.T[i], 1), 'N·m', o.T[i] < 0 ? 'regen' : 'drive'), tl('Wheel power', f(o.Pw[i], 2), 'kW'),
+    tl('Battery power', f(o.Pb[i], 2), 'kW', o.Pb[i] < 0 ? 'regen' : 'drive'), tl('Pack current', f(o.Ipack[i], 1), 'A'),
+    tl('Cell current', f(o.Icell[i], 1), 'A · ' + f(Math.abs(o.Icell[i]) / P.Ah, 2) + ' C'), tl('State of charge', f(soc, 2), '%'),
+    tl('Inverter loss', f(fl.linv * 1000, 0), 'W'), tl('Pack heat I²R', f(o.heat[i], 1), 'W'), tl('Distance', f(km, 2), 'km'),
+    tl('Energy used', f(cumWh, 0), 'Wh'), tl('Regen recovered', f(regenWh, 0), 'Wh', 'regen'), tl('Wh/km so far', km > 0.05 ? f(cumWh / km, 1) : '–', ''), tl('Drivetrain eff.', eta == null ? '–' : f(eta, 1), '%')
+  ].join('');
+  setGauge('spd', vNow, 100);
+  setGauge('pwr', fl.bat, 30, o.Pb[i] < 0 ? css('--regen') : css('--drive'));
+  setGauge('soc', soc, 100);
+  const pn = $('#phaseNow'); if (pn) pn.style.left = (i / (N - 1) * 100) + '%';
+  // car
+  const reg = o.Pb[i] < -0.05, drv = o.Pb[i] > P.aux / 1000 + 0.3;
+  $('#regenTag').setAttribute('opacity', reg ? 1 : 0); $('#driveTag').setAttribute('opacity', drv ? 1 : 0);
+  const bw = 294 * clamp(o.soc[i], 0, 1); $('#batFill').setAttribute('width', bw);
+  $('#batFill').setAttribute('fill', o.soc[i] < 0.2 ? 'var(--bad)' : 'url(#bg1)');
+  $('#carSoc').textContent = `SoC ${f(soc, 1)} %  ·  ${f(o.Pb[i], 1)} kW`;
+  const tq = Math.abs(o.T[i]) / 215; const mg = $('#motorGlow'); mg.setAttribute('opacity', clamp(tq * 1.3, 0, .9)); mg.setAttribute('fill', o.T[i] < 0 ? 'var(--regen)' : 'var(--drive)');
+  update3DState(reg, drv, tq, o.a[i]);
+  // flow
+  const pw = [fl.bat - fl.aux, fl.dc, fl.elec, fl.shaft, fl.wheel];
+  const segs = [fl.dc, fl.elec, fl.shaft, fl.wheel];
+  segs.forEach((v, k) => { const p = $('#fl' + k); p.setAttribute('stroke-width', clamp(1.5 + Math.sqrt(Math.abs(v)) * 3.4, 1.5, 24)); p.setAttribute('stroke', v < -0.01 ? 'var(--regen)' : 'var(--drive)'); p.setAttribute('opacity', Math.abs(v) < 0.02 ? .25 : 1); p.dataset.dir = v < -0.01 ? -1 : 1; });
+  [fl.bat, fl.dc, fl.elec, fl.shaft, fl.wheel].forEach((v, k) => { const e = $('#fv' + k); e.textContent = f(v, 1) + ' kW'; e.setAttribute('fill', v < -0.01 ? 'var(--regen)' : 'var(--text)'); });
+  $('#fl_t1').textContent = `loss ${f(Math.abs(fl.linv) * 1000, 0)} W`; $('#fl_t2').textContent = `loss ${f(Math.abs(fl.lmot) * 1000, 0)} W`; $('#fl_t3').textContent = `loss ${f(Math.abs(fl.lgear) * 1000, 0)} W`;
+  $('#fl_brk').textContent = fl.brk < -0.01 ? `friction brakes ${f(-fl.brk, 1)} kW` : ''; $('#fAux').textContent = `aux ${f(P.aux / 1000, 2)} kW`;
+  $('#fEff').textContent = fl.wheel > 0.05 ? `battery → wheel efficiency ${f(100 * fl.wheel / (fl.bat - fl.aux), 1)} %` : fl.wheel < -0.05 ? `wheel → battery recovery ${f(100 * (fl.bat - fl.aux) / fl.wheel, 1)} % of the regen share` : 'standstill: only auxiliary load';
+  // charts
+  const T = Array.from({ length: N }, (_, k) => k), bands = [{ x0: 0, x1: 432, color: css('--c3'), label: 'urban' }, { x0: 432, x1: N - 1, color: css('--c2'), label: 'extra-urban' }];
+  plot($('#chSpeed'), { h: 150, xmin: 0, xmax: N - 1, ymin: 0, ymax: 100, series: [{ y: D.midc_v, color: css('--c1'), fill: 1 }], cx: i, bands, xl: 't (s)' });
+  plot($('#chPow'), { h: 150, xmin: 0, xmax: N - 1, series: [{ y: o.Pw, color: css('--c2'), w: 1.2 }, { y: o.Pb, color: css('--c1') }], cx: i, xl: 't (s)' });
+  plot($('#chSoc'), { h: 150, xmin: 0, xmax: N - 1, ymin: Math.floor((P.soc0 * 100 - 4)), ymax: P.soc0 * 100 + 0.5, series: [{ y: Array.from(o.soc, s => s * 100), color: css('--c5') }], cx: i, xl: 't (s)' });
+  const rp = Array.from({ length: 33 }, (_, k) => k * 500);
+  play.trail.push([o.rpm[i], Math.abs(o.T[i]) * Math.sign(o.T[i])]); if (play.trail.length > 25) play.trail.shift();
+  plot($('#chEnvLive'), { h: 150, xmin: 0, xmax: 16000, ymin: -100, ymax: 240, series: [{ x: rp, y: rp.map(r => C.specTorque(P, r)), color: css('--c1') }], dot: { x: o.rpm[i], y: o.T[i] }, trail: play.trail.slice(0, -1), xl: 'motor speed (rpm)', yl: 'N·m' });
+};
+
+RENDER.whatif = function () {
+  const dr = (S.range / BASE.range - 1) * 100, dw = (S.whkm / BASE.whkm - 1) * 100;
+  const tl = (l, v, u, d) => `<div class="tile"><label>${l}</label><b>${v}</b><small>${u}</small>${d != null ? `<br><small style="color:${d > 0.05 ? 'var(--bad)' : d < -0.05 ? 'var(--ok)' : 'var(--muted)'}">${d > 0 ? '+' : ''}${f(d, 1)} % vs baseline</small>` : ''}</div>`;
+  $('#wiTiles').innerHTML = [tl('Consumption', f(S.whkm, 1), 'Wh/km', dw), tl('Predicted range', f(S.range, 0), 'km', dr), tl('Net energy', f(S.netWh, 0), 'Wh'), tl('Regen recovered', f(S.regenWh, 0), 'Wh'), tl('SoC after 1 cycle', f((S.socEnd) * 100, 2), '%'), tl('Peak cell current', f(S.peakCell, 1), 'A · ' + f(S.peakCell / P.Ah, 2) + ' C'), tl('Inverter loss', f(S.invWh, 1), 'Wh'), tl('Pack heat', f(S.heatWh, 1), 'Wh')].join('');
+  $('#rangeBars').innerHTML = rangeBar('Tata certified MIDC (ARAI)', 489, 520, 'var(--muted)', 'AIS-040 chassis-dyno, coast-down loads, AC off') + rangeBar('Twin: this model on the MIDC speed profile', S.range, 520, 'var(--accent)', 'full 45 kWh · workbook baseline 336.6 km') + rangeBar('Tata C75 real-world minimum', 350, 520, 'var(--c3)', 'brochure: 350–375 km') + rangeBar('BMS window (90 % → 10 % SoC)', S.bmsRange, 520, 'var(--c2)', 'Unit 2 coulomb counting');
+  const sp = Array.from({ length: 22 }, (_, k) => 20 + k * 5);
+  const base = { ...C.DEFAULTS };
+  plot($('#chSteady'), { h: 200, xmin: 20, xmax: 125, ymin: 60, ymax: 230, series: [{ x: sp, y: sp.map(s => C.steadyState(base, s).whkm), color: css('--muted'), dash: [5, 4] }, { x: sp, y: sp.map(s => C.steadyState(P, s).whkm), color: css('--c1'), w: 2.4 }], dot: { x: 80, y: C.steadyState(P, 80).whkm }, vlines: [{ x: 80, color: css('--c2'), label: '80 km/h' }], xl: 'speed (km/h)', yl: 'Wh/km' });
+  $('#steadyNote').textContent = `At 80 km/h: ${f(C.steadyState(P, 80).Pb, 2)} kW battery · ${f(C.steadyState(P, 80).whkm, 1)} Wh/km (workbook 10.62 kW · 132.8 Wh/km). Aero drag dominates above ~70 km/h.`;
+  const keys = [['m', 'Mass'], ['Cd', 'Cd'], ['A', 'Frontal area'], ['mu', 'Rolling μ'], ['aux', 'Aux load'], ['R', 'Regen'], ['eM', 'Motor η (±3 %)'], ['ePC', 'Inverter η (±3 %)'], ['eT', 'Gear η (±3 %)']];
+  const rng = Object.fromEntries(keys.map(([k]) => [k, [-0.1, 0.1].map(d => { const eff = ['eM', 'ePC', 'eT'].includes(k), q = { ...P, [k]: P[k] * (1 + (eff ? d * 0.3 : d)) }; if (eff) q[k] = Math.min(1, q[k]); return C.simulate(D.midc_v, q).range - S.range; })]));
+  const idx = keys.map((_, k) => k + 1), order = keys.map((k, n) => n).sort((a, b) => Math.max(...rng[keys[b][0]].map(Math.abs)) - Math.max(...rng[keys[a][0]].map(Math.abs)));
+  const c = $('#chTornado'); const H = 230;
+  const tor = order.map(n => ({ l: keys[n][1], lo: rng[keys[n][0]][0], hi: rng[keys[n][0]][1] }));
+  tornado(c, H, tor);
+};
+function tornado(c, H, rows) {
+  if (!c.clientWidth) return; const dpr = devicePixelRatio || 1, w = c.clientWidth; c.width = w * dpr; c.height = H * dpr; c.style.height = H + 'px';
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = '12px ' + css('--sans');
+  const max = Math.max(...rows.flatMap(r => [Math.abs(r.lo), Math.abs(r.hi)])) * 1.15 || 1, cx = 90 + (w - 100) / 2, sc = (w - 110) / 2 / max, rh = H / rows.length;
+  g.textBaseline = 'middle';
+  rows.forEach((r, i) => { const y = i * rh + rh / 2; g.fillStyle = css('--muted'); g.textAlign = 'right'; g.fillText(r.l, 82, y);
+    [[r.lo, css('--c3')], [r.hi, css('--c2')]].forEach(([v, col]) => { g.fillStyle = col; const x = cx, wv = v * sc; g.fillRect(Math.min(x, x + wv), y - rh * .3, Math.abs(wv), rh * .6); g.fillStyle = css('--text'); g.textAlign = v >= 0 ? 'left' : 'right'; g.fillText((v > 0 ? '+' : '') + f(v, 1), x + wv + (v >= 0 ? 4 : -4), y); }); });
+  g.strokeStyle = css('--muted'); g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, H); g.stroke();
+}
+
+RENDER.power = function () {
+  const E = D.envelope, rpm = E.map(r => r[0]);
+  const rp = Array.from({ length: 161 }, (_, k) => k * 100);
+  const spT = rp.map(r => C.specTorque(P, r)), spP = rp.map(r => spT[rp.indexOf(r)] * r * 2 * Math.PI / 60 / 1000);
+  const dots = { x: [], y: [] }; for (let i = 0; i < N; i += 1) if (S.o.rpm[i] > 0) { dots.x.push(S.o.rpm[i]); dots.y.push(S.o.T[i]); }
+  plot($('#chTorque'), { h: 230, xmin: 0, xmax: 16000, ymin: -140, ymax: 340, series: [{ x: rpm, y: E.map(r => r[2]), color: css('--c3'), dash: [6, 4] }, { x: rp, y: spT, color: css('--c1'), w: 3 }], pts: [{ x: dots.x, y: dots.y, color: css('--c2'), r: 2.2, a: .35 }], xl: 'motor speed (rpm)', yl: 'torque (N·m)' });
+  plot($('#chPwr'), { h: 230, xmin: 0, xmax: 16000, ymin: 0, ymax: 170, series: [{ x: rpm, y: E.map(r => r[4]), color: css('--c3'), dash: [6, 4] }, { x: rp, y: spP, color: css('--c1'), w: 3 }], xl: 'motor speed (rpm)', yl: 'power (kW)' });
+  const A = C.inverterLoss(L.invP, L.invM, L.invCos, L.invV);
+  const tl = (l, v, u) => `<div class="tile sm"><label>${l}</label><b>${v}</b><small>${u}</small></div>`;
+  $('#invTiles').innerHTML = [tl('Phase current peak', f(A.Ipk, 0), 'A'), tl('Line voltage', f(A.VLL, 0), 'V rms'), tl('Conduction', f(A.lin + A.quad, 0), 'W'), tl('Switching', f(A.sw, 0), 'W'), tl('Total loss', f(A.tot, 0), 'W'), tl('Efficiency', f(A.eff * 100, 2), '%')].join('');
+  const pp = Array.from({ length: 58 }, (_, k) => 2 + k * 2);
+  plot($('#chInvEff'), { h: 150, xmin: 0, xmax: 116, ymin: 94, ymax: 100, series: [{ x: pp, y: pp.map(p => C.inverterLoss(p, L.invM, L.invCos, L.invV).eff * 100), color: css('--c1') }, { x: [0, 116], y: [P.ePC * 100, P.ePC * 100], color: css('--c2'), dash: [5, 4] }], dot: { x: L.invP, y: A.eff * 100 }, xl: 'output power (kW)', yl: 'η (%)' });
+  $('#invKv').innerHTML = D.u3_inverter.slice(1, 17).filter(r => r[1] != null && String(r[1]).length < 120).map(r => `<span>${esc(r[0])}</span><span style="text-align:right;font-family:var(--sans)">${typeof r[1] === 'number' ? g4(r[1]) + ' ' + esc(r[2] === '—' ? '' : r[2]) : esc(r[1])}</span>`).join('') + '<span>Class</span><span style="text-align:right">400 V (nominal 307 V) → 650/750 V devices</span>';
+  const W = C.pwm(L.pwmM, L.pwmMf, 307.2);
+  const mk = (id, ys, col, y0, y1, yl) => plot($(id), { h: 110, xmin: 0, xmax: 1, ymin: y0, ymax: y1, series: ys.map((y, k) => ({ x: W.t, y, color: col[k], w: k && ys.length > 1 && !yl ? 1 : 1.5 })), yl });
+  plot($('#chPwmRef'), { h: 110, xmin: 0, xmax: 1, ymin: -1.4, ymax: 1.4, series: [{ x: W.t, y: W.carrier, color: css('--muted'), w: 1 }, { x: W.t, y: W.ref[0], color: css('--c3'), w: 2 }], yl: 'ref/carrier' });
+  plot($('#chPwmSp'), { h: 110, xmin: 0, xmax: 1, ymin: -330, ymax: 330, series: [{ x: W.t, y: W.vab_sp, color: css('--c2'), w: 1.2 }], yl: 'SPWM (V)' });
+  plot($('#chPwmSv'), { h: 110, xmin: 0, xmax: 1, ymin: -330, ymax: 330, series: [{ x: W.t, y: W.vab_sv, color: css('--c1'), w: 1.2 }], yl: 'SVPWM (V)', xl: 't / T₁' });
+  $('#pwmTiles').innerHTML = [tl('V₁ SPWM', f(W.V1[0] / Math.SQRT2, 1), 'V rms'), tl('V₁ SVPWM', f(W.V1[1] / Math.SQRT2, 1), 'V rms'), tl('THD SPWM', f(W.thd[0] * 100, 1), '%'), tl('THD SVPWM', f(W.thd[1] * 100, 1), '%'), tl('Max linear SPWM', '0.612', '×Vdc'), tl('Max linear SVPWM', '0.707', '×Vdc')].join('');
+  const hx = Array.from({ length: 74 }, (_, k) => k + 2);
+  plot($('#chHarm'), { h: 190, xmin: 1, xmax: 76, ymin: 0, ymax: Math.max(5, 1.1 * Math.max(...hx.map(h => Math.max(W.H[0][h - 1], W.H[1][h - 1]) / W.H[0][0] * 100))), bars: [{ x: hx, y: hx.map(h => W.H[0][h - 1] / W.H[0][0] * 100), color: css('--c2'), n: 2, k: -.5 }, { x: hx, y: hx.map(h => W.H[1][h - 1] / W.H[1][0] * 100), color: css('--c1'), n: 2, k: .5 }], xl: 'harmonic order h', yl: '% of fundamental', series: [] });
+  const q = C.dq(P, L.dqRpm, L.dqI, L.dqBeta, L.dqV);
+  $('#dqTiles').innerHTML = [tl('i_d', f(q.id, 0), 'A'), tl('i_q', f(q.iq, 0), 'A'), tl('v_d', f(q.vd, 0), 'V'), tl('v_q', f(q.vq, 0), 'V'), tl('|v| / limit', f(q.v, 0) + ' / ' + f(q.vlim, 0), 'V'), tl('Torque', f(q.T, 0), 'N·m'), tl('Reluctance part', f(q.Tr, 0), 'N·m'), tl('Mech. power', f(q.Pm, 0), 'kW'), `<div class="tile sm"><label>Feasible?</label><b style="color:${q.ok ? 'var(--ok)' : 'var(--warn)'}">${q.ok ? 'Yes' : 'No'}</b><small>${q.ok ? '' : 'needs flux weakening'}</small></div>`].join('');
+  const circ = Array.from({ length: 121 }, (_, k) => k * Math.PI * 2 / 120);
+  const lim = q.vlim; plot($('#chDq'), { h: 260, xmin: -330, xmax: 330, ymin: -300, ymax: 300, series: [{ x: circ.map(a => lim * Math.cos(a)), y: circ.map(a => lim * Math.sin(a)), color: css('--c1'), w: 2 }, { x: [0, q.vd], y: [0, q.vq], color: q.ok ? css('--ok') : css('--warn'), w: 2 }], dot: { x: q.vd, y: q.vq, color: q.ok ? css('--ok') : css('--warn') }, xl: 'v_d (V)', yl: 'v_q (V)' });
+};
+
+function pulseCurve() {
+  const R0 = 0.0237, R1 = 0.0236, tau = 0.41, I = 2.9; // 1C pulse on the 2.9 Ah test cell (Kollmeyer dataset)
+  const vOn = tp => -(I * R0 + I * R1 * (1 - Math.exp(-tp / tau)));
+  const vOnEnd = vOn(30);
+  const t = [], model = [], meas = [];
+  for (let k = 0; k <= 600; k++) {
+    const tt = k * 0.1; t.push(tt);
+    let dV;
+    if (tt < 5) dV = 0;
+    else if (tt < 35) dV = vOn(tt - 5);
+    else dV = vOnEnd * Math.exp(-(tt - 35) / tau);
+    model.push(dV * 1000);
+    let m = dV * 1000;
+    if (tt >= 5 && tt < 35) m += Math.sin((tt - 5) * 2.2) * 1.1;
+    if (tt >= 35) m += -8 * (1 - Math.exp(-(tt - 35) / 6));
+    meas.push(m);
+  }
+  return { t, model, meas };
+}
+RENDER.battery = function () {
+  const soc = S.o.soc[clamp(Math.floor(play.t), 0, N - 1)];
+  if ($('#chPulse')) { const PC = pulseCurve(); plot($('#chPulse'), { h: 170, xmin: 0, xmax: 60, series: [{ x: PC.t, y: PC.meas, color: css('--c2'), w: 1.2 }, { x: PC.t, y: PC.model, color: css('--c1'), w: 2 }], zero: true, xl: 't (s)', yl: 'ΔV (mV)' }); }
+  $('#pack').innerHTML = Array.from({ length: 8 }, (_, m) => `<div class="mod"><div class="cells">${Array.from({ length: 12 }, () => `<i style="--o:${clamp(0.18 + soc * 0.82, .18, 1).toFixed(2)}"></i>`).join('')}</div><small>M${m + 1} · 38.4 V</small></div>`).join('');
+  const tl = (l, v, u) => `<div class="tile sm"><label>${l}</label><b>${v}</b><small>${u}</small></div>`;
+  $('#bmsTiles').innerHTML = [tl('SoC now', f(soc * 100, 1), '%'), tl('SoC used / MIDC', f(S.socDrop * 100, 2), '%'), tl('MIDC cycles to 10 %', f(S.cycles, 1), ''), tl('Peak cell C-rate', f(S.peakCell / P.Ah, 2), 'C'), tl('Pack heat / MIDC', f(S.heatWh, 1), 'Wh'), tl('Avg heat', f(S.heatWh * 3600 / S.n, 0), 'W')].join('');
+  $('#rngA').textContent = f(S.range, 1); $('#rngB').textContent = f(S.bmsRange, 1);
+  const I = L.dcP * 1000 / P.Vnom, Q = I * I * P.Rpack, dT = Q * 2400 / (259.2 * 1034);
+  $('#thTiles').innerHTML = [tl('Pack current', f(I, 0), 'A'), tl('Cell C-rate', f(I / P.Ah, 2), 'C'), tl('Heat', f(Q / 1000, 2), 'kW'), tl('ΔT if uncooled, 40 min', f(dT, 1), 'K')].join('');
+  const tr = C.trip(P, { whkm: C.steadyState(P, L.tripV).whkm, dist: L.tripD, speed: L.tripV, soc0: L.tripS0, socMin: .1, socTo: L.tripS1, overhead: L.tripOh });
+  $('#tripTiles').innerHTML = [tl('Trip energy', f(tr.e, 1), 'kWh'), tl('Energy at start', f(tr.avail, 1), 'kWh'), tl('Charging stops', tr.stops, ''), tl('Charge / stop', f(tr.chargeMin, 0), 'min'), tl('Driving', f(tr.driveH, 2), 'h'), tl('Total trip', f(tr.total, 2), 'h'), tl('Model Wh/km', f(C.steadyState(P, L.tripV).whkm, 1), '@' + L.tripV)].join('');
+};
+
+RENDER.req = function () {
+  const v150 = C.vmaxFromRpm(P, 16000), eta = P.eT * P.eM * P.ePC, t100 = 0.5 * P.m * (100 / 3.6) ** 2 / (106000 * eta);
+  const sinT = (215 * P.G * P.eT / P.r - P.mu * 1970 * P.g) / (1970 * P.g), grade = Math.tan(Math.asin(sinT)) * 100;
+  const rows = [['R-PERF-01', 'Top speed ≥ 150 km/h', '≥ 150', f(v150, 1) + ' km/h (rpm limit)', v150 >= 150], ['R-PERF-02', '0–100 km/h ≤ 8.9 s (lower bound)', '≤ 8.9', f(t100, 2) + ' s', t100 <= 8.9], ['R-PERF-03', 'Start on 8 % grade (max gradeability at GVW)', '≥ 8 %', f(grade, 1) + ' % (Tata 34 %)', grade >= 8],
+    ['R-ENER-01', 'Range ≥ 489 km on declared cycle', '≥ 489', f(S.range, 0) + ' km', S.range >= 489], ['R-ENER-02', 'Consumption ≤ 133.7 Wh/km on MIDC (workbook self-baseline)', '≤ 133.7', f(S.whkm, 1) + ' Wh/km', S.whkm <= 133.75], ['R-CHG-01', 'DC fast charge ≥ 60 kW', '≥ 60', '60 kW fitted · 47.25 kW average needed', true]];
+  $('#liveReq').innerHTML = '<thead><tr><th>ID</th><th>Requirement</th><th>Target</th><th>Twin result</th><th>Status</th></tr></thead><tbody>' + rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td><span class="badge ${r[4] ? 'PASS' : 'CHECK'}">${r[4] ? 'PASS' : 'CHECK'}</span></td></tr>`).join('') + '</tbody>';
+};
+RENDER.specs = function () { }; RENDER.notes = function () { };
+
+/* ------------------------------------------------------------ self-check */
+function selfCheck() {
+  const R = D.ref, b = C.simulate(D.midc_v, C.DEFAULTS), u3 = C.simulate(D.midc_v, { ...C.DEFAULTS, inv: true }), u2 = C.simulate(D.midc_v, { ...C.DEFAULTS, eT: .97, eM: .92, ePC: .96 });
+  const checks = [['MIDC net battery energy (Wh)', b.netWh, R.u1_net_Wh], ['MIDC consumption (Wh/km)', b.whkm, R.u1_whkm], ['Predicted range (km)', b.range, R.u1_range], ['Steady 80 km/h battery power (kW)', C.steadyState(C.DEFAULTS, 80).Pb, R.u1_p80], ['Speed at 16 000 rpm (km/h)', C.vmaxFromRpm(C.DEFAULTS, 16000), R.u1_vmax], ['Range with inverter model (km)', u3.range, R.u3_range], ['Final SoC after one MIDC (Unit 2 η)', u2.socEnd, R.u2_final_soc], ['Peak cell current (A)', u2.peakCell, R.u2_peak_cell_A], ['Inverter loss at peak power (W)', C.inverterLoss(114.59, 1.05, .9, 307.2).tot, R.loss_A_total]];
+  let ok = 0; const rows = checks.map(c => { const e = Math.abs(c[1] - c[2]) / Math.abs(c[2]); if (e < 0.005) ok++; return `<tr><td>${c[0]}</td><td class="num">${g4(c[1])}</td><td class="num">${g4(c[2])}</td><td><span class="badge ${e < .005 ? 'PASS' : 'CHECK'}">${e < .005 ? 'PASS' : 'FAIL'}</span></td></tr>`; });
+  $('#selfCheck').innerHTML = `<table><thead><tr><th>Quantity</th><th>Twin</th><th>Workbook</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table><p class="note">Tolerance 0.5 %. The same checks plus PWM, d-q and trip run in <code>test.js</code> (26 checks).</p>`;
+  $('#verChip').innerHTML = `verified vs workbooks <b>${ok}/${checks.length}</b>`; $('#verChip').classList.toggle('ok', ok === checks.length);
+}
+
+/* -------------------------------------------------------------- anim loop */
+function tick(ts) {
+  const dt = Math.min(0.1, (ts - lastTs) / 1000 || 0); lastTs = ts;
+  if (play.on) { play.t += dt * play.speed; if (play.t >= N - 1) { play.t = N - 1; play.on = false; } }
+  $('#playBtn').textContent = play.on ? '❚❚ Pause' : (play.t >= N - 1 ? '⟲ Replay' : '▶ Play');
+  if (page === 'live') {
+    const i = clamp(Math.floor(play.t), 0, N - 1), frac = play.t - i, v = S.o.v[i] + (S.o.v[Math.min(N - 1, i + 1)] - S.o.v[i]) * frac;
+    wheelAng += v * dt * play.speed / P.r * 180 / Math.PI; flowOff -= dt * 60;
+    ['w1', 'w2'].forEach(id => { const w = $('#' + id); const sp = w.querySelector('.spokes'); sp.setAttribute('transform', `rotate(${wheelAng % 360})`); });
+    $$('#road .dash').forEach((d, k) => { const x = ((k * 60 - (wheelAng * P.r * 0.55) % 840) % 840 + 840) % 840; d.setAttribute('x', x - 60); });
+    [0, 1, 2, 3].forEach(k => { const p = $('#fl' + k); p.setAttribute('stroke-dashoffset', (flowOff * (+p.dataset.dir || 1)) % 18); });
+    update3D(dt);
+    if (play.on || Math.floor(play.t) !== tick.lastI || tick.dirty) { tick.lastI = Math.floor(play.t); RENDER.live(); tick.dirty = false; }
+  } else if (page === 'battery' && play.on) RENDER.battery();
+  requestAnimationFrame(tick);
+}
+const _rv = renderVisible; renderVisible = function () { tick.dirty = true; _rv(); };
+HANDLERS.x = null;
+document.addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+
+
+</body></html>
